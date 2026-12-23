@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Created-By: 25.0.5.1 (Debian)
+Tool: Bnd-7.0.0.202310060912
+Bnd-LastModified: 1797973001393
+Import-Package: ghidra.app.decompiler,ghidra.app.script,ghidra.program.m
+ odel.address,ghidra.program.model.lang,ghidra.program.model.listing,ghi
+ dra.program.model.mem,ghidra.program.model.pcode,ghidra.program.model.s
+ ymbol,ghidra.util.task,java.io,java.lang,java.lang.invoke,java.nio.char
+ set,java.util,java.util.function,java.util.regex,ghidra.app.plugin.core
+ .osgi
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version>=25))"
+Bundle-SymbolicName: 8b85f98c
+Bundle-Version: 1.0
+Bundle-Name: 8b85f98c
+Bundle-Activator: GeneratedActivator
+

@@ -1,0 +1,317 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Firmware security report: Netgear WNAP320</title>
+<style>
+@page{size:A4;margin:16mm 14mm;@bottom-left{content:"FirmScope 1.0.0";font:8pt sans-serif;color:#666}@bottom-right{content:counter(page) " / " counter(pages);font:8pt sans-serif;color:#666}}
+:root{--ink:#191919;--mute:#666;--line:#e2e2e2;--critical:#dc3c3d;--high:#c2571f;--medium:#8a6100;--low:#1b64be;--info:#666}
+*{box-sizing:border-box}body{font:10pt/1.5 system-ui,"Segoe UI",sans-serif;color:var(--ink);margin:0 auto;max-width:900px;padding:24px}
+@media print{body{padding:0;max-width:none}}h1{font-size:21pt;line-height:1.2;margin:0 0 4px}h2{font-size:14pt;margin:28px 0 8px;break-after:avoid}h3{font-size:11pt;margin:0;break-after:avoid}
+p{margin:4px 0}.mute{color:var(--mute)}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:600;color:var(--mute);font-size:9pt}.keep{white-space:nowrap;overflow-wrap:normal}.num{text-align:right;font-variant-numeric:tabular-nums}
+pre{background:#f6f6f6;border-radius:6px;padding:8px 10px;font:8.5pt/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.top{display:flex;gap:28px;align-items:flex-end;margin:18px 0;flex-wrap:wrap}.score{font-size:38pt;font-weight:650;line-height:1}
+.sev{font-weight:650}.critical{color:var(--critical)}.high{color:var(--high)}.medium{color:var(--medium)}.low{color:var(--low)}.info{color:var(--info)}
+.f{border-top:1px solid var(--line);padding:12px 0;break-inside:avoid-page}.meta{font-size:9pt;color:var(--mute)}code{font-family:ui-monospace,Consolas,monospace;font-size:9pt}
+</style></head><body>
+<h1>Netgear WNAP320</h1>
+<p class="mute">Firmware security report for Netgear WNAP320 2.1.1. Scanned 2026-12-22 15:56.</p>
+<div class="top"><div><div class="score">100<span class="mute" style="font-size:16pt"> / 100</span></div>Risk score, grade F</div>
+<div><div><span class="sev critical">10 critical</span></div><div><span class="sev high">16 high</span></div><div><span class="sev medium">15 medium</span></div><div><span class="sev low">3 low</span></div><div><span class="sev info">1 info</span></div></div>
+<div><b>Procurement verdict: Reject</b><br><span class="mute">MIPS 32-bit big endian, 1217 files, 13 components, 573 known CVEs and 3688 for the Linux kernel, 12 known to be exploited</span></div></div>
+<h2>Procurement checks</h2><p class="mute">The section numbers refer to ETSI EN 303 645, the European baseline for consumer IoT security.</p><table><tr><th style="width:34%">Check</th><th class="keep">ETSI</th><th class="keep">Result</th><th>Reasons</th></tr>
+<tr><td>No default, empty or hard-coded passwords</td><td class="keep">5.1</td><td class="keep sev critical">Failed</td><td class="mute">Account &#39;root&#39; has an empty password (02-squashfs/etc/shadow); Account &#39;admin&#39; has an empty password (02-squashfs/etc/shadow); Stored password &#39;password&#39; (02-squashfs/etc/default-config)</td></tr><tr><td>No private keys shared between devices</td><td class="keep">5.4</td><td class="keep sev critical">Failed</td><td class="mute">Private key in server.pem (02-squashfs/etc/server.pem); Fixed SSH host key (ssh-dss) (02-squashfs/etc/dropbear/dropbear_dss_host_key); Fixed SSH host key (ssh-rsa) (02-squashfs/etc/dropbear/dropbear_rsa_host_key)</td></tr><tr><td>No telnet or other unprotected remote access</td><td class="keep">5.6</td><td class="keep sev critical">Failed</td><td class="mute">Telnet server can be started by the program telnet (02-squashfs/usr/local/bin/telnet)</td></tr><tr><td>No command injection in the web interface</td><td class="keep">5.13</td><td class="keep sev critical">Failed</td><td class="mute">exec() runs request data (macAddress, reginfo), no login check (02-squashfs/home/www/boardDataNA.php); exec() runs request data (macAddress, reginfo), no login check (02-squashfs/home/www/boardDataWW.php)</td></tr><tr><td>No vulnerability known to be exploited (CISA KEV)</td><td class="keep">5.3</td><td class="keep sev critical">Failed</td><td class="mute">CVE-2010-3904; CVE-2012-1823; CVE-2013-2094</td></tr><tr><td>All components up to date</td><td class="keep">5.3</td><td class="keep sev medium">Condition</td><td class="mute">BusyBox 1.11.0; dnsmasq 2.41; Dropbear SSH 0.51</td></tr><tr><td>Admin interface protected by TLS</td><td class="keep">5.5</td><td class="keep sev medium">Condition</td><td class="mute">Admin pages are also served without TLS (02-squashfs/etc/lighttpd.conf)</td></tr><tr><td>No open serial shell</td><td class="keep">5.6</td><td class="keep sev low">Passed</td><td class="mute"></td></tr><tr><td>Network programs built with protections</td><td class="keep">5.6</td><td class="keep sev medium">Condition</td><td class="mute">37 of 37 network programs lack exploit protections (02-squashfs/usr/bin/wifidog)</td></tr></table>
+<h2>Findings</h2>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;Account &#39;root&#39; has an empty password</h3>
+<p class="meta"><code>02-squashfs/etc/shadow:1</code> · CWE-258 · OWASP I1 · ETSI 5.1 · confidence confirmed</p>
+<pre>root::10933:0:99999:7:::</pre><p>Anyone who reaches a login prompt (telnet, SSH, serial) gets in without a password.</p><p><b>Fix:</b> Lock the account (&#39;*&#39; in the shadow file) or force a unique password at first boot.</p></div>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;Account &#39;admin&#39; has an empty password</h3>
+<p class="meta"><code>02-squashfs/etc/shadow:12</code> · CWE-258 · OWASP I1 · ETSI 5.1 · confidence confirmed</p>
+<pre>admin::10933:0:99999:7:::</pre><p>Anyone who reaches a login prompt (telnet, SSH, serial) gets in without a password.</p><p><b>Fix:</b> Lock the account (&#39;*&#39; in the shadow file) or force a unique password at first boot.</p></div>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;SNMP write community &#39;private&#39;</h3>
+<p class="meta"><code>02-squashfs/etc/default-config:381</code> · CWE-1392 · OWASP I2 · ETSI 5.1 · confidence confirmed</p>
+<pre>02-squashfs/etc/default-config:381  system:remoteSettings:readWriteCommunity private
+02-squashfs/etc/snmpd.conf:21  rwcommunity  private</pre><p>&#39;public&#39; and &#39;private&#39; let anyone on the network read or change the configuration.</p><p><b>Fix:</b> Disable SNMP v1/v2c or require SNMPv3 with unique credentials.</p></div>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;11 published vulnerabilities for WNAP320, 10 for this version</h3>
+<p class="meta">CWE-1395 · OWASP I5 · ETSI 5.3 · confidence high</p>
+<pre>CVE-2016-1555 (CVSS 9.8) (1) boardData102.php, (2) boardData103.php, (3) boardDataJP.php, (4) boardDataNA.php, and (5) boardDataWW.php in Netgear WN604 before 3.3.3 and WN802Tv2, WNAP21
+CVE-2016-1557 (CVSS 9.8) Netgear WNAP320, WNDAP350, and WNDAP360 before 3.5.5.0 reveal wireless passwords and administrative usernames and passwords over SNMP.
+CVE-2018-21097 (CVSS 9.8) Certain NETGEAR devices are affected by a stack-based buffer overflow by an unauthenticated attacker. This affects WAC505 before 5.0.5.4, WAC510 before 5.0.5.4,
+CVE-2018-21120 (CVSS 8.0) Certain NETGEAR devices are affected by CSRF. This affects WAC120 before 2.1.7, WAC505 before 5.0.5.4, WAC510 before 5.0.5.4, WNAP320 before 3.7.11.4, WNAP210v2
+CVE-2016-1556 (CVSS 7.5) Information disclosure in Netgear WN604 before 3.3.3; WNAP210, WNAP320, WNDAP350, and WNDAP360 before 3.5.5.0; and WND930 before 2.0.11 allows remote attackers 
+CVE-2018-21096 (CVSS 7.4) Certain NETGEAR devices are affected by CSRF. This affects WAC120 before 2.1.7, WAC505 before 5.0.5.4, WAC510 before 5.0.5.4, WNAP320 before 3.7.11.4, WNAP210v2
+CVE-2018-21094 (CVSS 7.3) Certain NETGEAR devices are affected by incorrect configuration of security settings. This affects WAC120 before 2.1.7, WAC505 before 5.0.5.4, WAC510 before 5.0
+CVE-2017-18863 (CVSS 7.1) Certain NETGEAR devices are affected by command execution via a PHP form. This affects WN604 3.3.3 and earlier, WNAP210v2 3.5.20.0 and earlier, WNAP320 3.5.20.0
+CVE-2017-18806 (CVSS 6.7) Certain NETGEAR devices are affected by command injection. This affects WAC510 before 1.3.0.10, WAC120 before 2.1.4, WNDAP620 before 2.1.3, WND930 before 2.1.2,
+CVE-2017-18805 (CVSS 6.7) Certain NETGEAR devices are affected by command injection. This affects WAC510 before 1.3.0.10, WAC120 before 2.1.4, WNDAP620 before 2.1.3, WND930 before 2.1.2,</pre><p>Public advisories exist for this model. Check which versions each one affects. Matched by model name.</p><p><b>Fix:</b> Install the newest vendor firmware, or replace the device if it is no longer supported.</p></div>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;exec() runs request data (macAddress, reginfo), no login check</h3>
+<p class="meta"><code>02-squashfs/home/www/boardDataNA.php:12</code> · CWE-78 · OWASP I3 · ETSI 5.13 · confidence high</p>
+<pre>exec(&#34;wr_mfg_data -m &#34;.$_REQUEST[&#39;macAddress&#39;].&#34; -c &#34;.$_REQUEST[&#39;reginfo&#39;],$dummy,$res);</pre><p>A crafted request can run commands on the device, usually as root. No session or login check was found in this file, so it may work without login.</p><p><b>Fix:</b> Do not build shell commands from request data. Use allow-lists and escapeshellarg, or avoid the shell.</p></div>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;exec() runs request data (macAddress, reginfo), no login check</h3>
+<p class="meta"><code>02-squashfs/home/www/boardDataWW.php:11</code> · CWE-78 · OWASP I3 · ETSI 5.13 · confidence high</p>
+<pre>exec(&#34;wr_mfg_data -m &#34;.$_REQUEST[&#39;macAddress&#39;].&#34; -c &#34;.$_REQUEST[&#39;reginfo&#39;],$dummy,$res);</pre><p>A crafted request can run commands on the device, usually as root. No session or login check was found in this file, so it may work without login.</p><p><b>Fix:</b> Do not build shell commands from request data. Use allow-lists and escapeshellarg, or avoid the shell.</p></div>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;lighttpd 1.4.18: 17 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/sbin/lighttpd</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2019-11072  CVSS 9.8  EPSS 73.8%  lighttpd before 1.4.54 has a signed integer overflow, which might allow remote attackers to cause a denial of 
+CVE-2014-2323  CVSS 9.8  EPSS 62.8%  SQL injection vulnerability in mod_mysql_vhost.c in lighttpd before 1.4.35 allows remote attackers to execute 
+CVE-2014-2324  CVSS 5.0  EPSS 29.5%  Multiple directory traversal vulnerabilities in (1) mod_evhost and (2) mod_simple_vhost in lighttpd before 1.4
+CVE-2011-4362  CVSS 5.0  EPSS 21.1%  Integer signedness error in the base64_decode function in the HTTP authentication functionality (http_auth.c) 
+CVE-2018-19052  CVSS 7.5  EPSS 13.7%  An issue was discovered in mod_alias_physical_handler in mod_alias.c in lighttpd before 1.4.50. There is poten
+CVE-2008-1270  CVSS 5.0  EPSS 12.3%  mod_userdir in lighttpd 1.4.18 and earlier, when userdir.path is not set, uses a default of $HOME, which might
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;OpenSSL 0.9.8l: 72 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/sbin/lighttpd</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2014-3566  CVSS 3.4  EPSS 100.0%  The SSL protocol 3.0, as used in OpenSSL through 1.0.1i and other products, uses nondeterministic CBC padding,
+CVE-2014-0195  CVSS 6.8  EPSS 100.0%  The dtls1_reassemble_fragment function in d1_both.c in OpenSSL before 0.9.8za, 1.0.0 before 1.0.0m, and 1.0.1 
+CVE-2015-4000  CVSS 3.7  EPSS 99.9%  The TLS protocol 1.2 and earlier, when a DHE_EXPORT ciphersuite is enabled on a server but not on a client, do
+CVE-2015-0204  CVSS 4.3  EPSS 98.8%  The ssl3_get_key_exchange function in s3_clnt.c in OpenSSL before 0.9.8zd, 1.0.0 before 1.0.0p, and 1.0.1 befo
+CVE-2014-0224  CVSS 7.4  EPSS 95.3%  OpenSSL before 0.9.8za, 1.0.0 before 1.0.0m, and 1.0.1 before 1.0.1h does not properly restrict processing of 
+CVE-2016-2107  CVSS 5.9  EPSS 88.3%  The AES-NI implementation in OpenSSL before 1.0.1t and 1.0.2 before 1.0.2h does not consider memory allocation
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;PHP 5.2.3: 347 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/php</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2012-1823  CVSS 9.8  EPSS 100.0%  KEV  sapi/cgi/cgi_main.c in PHP before 5.3.12 and 5.4.x before 5.4.2, when configured as a CGI script (aka php-cgi)
+CVE-2018-7584  CVSS 9.8  EPSS 87.0%  In PHP through 5.6.33, 7.0.x before 7.0.28, 7.1.x through 7.1.14, and 7.2.x through 7.2.2, there is a stack-ba
+CVE-2019-6977  CVSS 8.8  EPSS 71.5%  gdImageColorMatch in gd_color_match.c in the GD Graphics Library (aka LibGD) 2.2.5, as used in the imagecolorm
+CVE-2012-2311  CVSS 7.5  EPSS 69.3%  sapi/cgi/cgi_main.c in PHP before 5.3.13 and 5.4.x before 5.4.3, when configured as a CGI script (aka php-cgi)
+CVE-2014-8142  CVSS 7.5  EPSS 55.1%  Use-after-free vulnerability in the process_nested_data function in ext/standard/var_unserializer.re in PHP be
+CVE-2014-3515  CVSS 7.5  EPSS 46.4%  The SPL component in PHP before 5.4.30 and 5.5.x before 5.5.14 incorrectly anticipates that certain data struc
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature. Known to be exploited: CVE-2012-1823.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;dnsmasq 2.41: 29 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/usr/local/sbin/dnsmasq</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2023-50387  CVSS 7.5  EPSS 100.0%  Certain DNSSEC aspects of the DNS protocol (in RFC 4033, 4034, 4035, 6840, and related RFCs) allow remote atta
+CVE-2017-14492  CVSS 9.8  EPSS 94.5%  Heap-based buffer overflow in dnsmasq before 2.78 allows remote attackers to cause a denial of service (crash)
+CVE-2020-25687  CVSS 5.9  EPSS 94.0%  A flaw was found in dnsmasq before version 2.83. A heap-based buffer overflow was discovered in dnsmasq when D
+CVE-2020-25683  CVSS 5.9  EPSS 88.8%  A flaw was found in dnsmasq before version 2.83. A heap-based buffer overflow was discovered in dnsmasq when D
+CVE-2020-25681  CVSS 8.1  EPSS 88.3%  A flaw was found in dnsmasq before version 2.83. A heap-based buffer overflow was discovered in the way RRSets
+CVE-2017-14491  CVSS 9.8  EPSS 86.5%  Heap-based buffer overflow in dnsmasq before 2.78 allows remote attackers to cause a denial of service (crash)
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Private key in server.pem</h3>
+<p class="meta"><code>02-squashfs/etc/server.pem:1</code> · CWE-321 · OWASP I7 · ETSI 5.4 · confidence confirmed</p>
+<pre>-----BEGIN RSA PRIVATE KEY-----
+MIICXgIBAAKBgQD5pwOnLVd8qgh/LLeWAKT91K7OhTnbS532HvUbcQd9YV1YkmYB
+/nI
+...</pre><p>All devices share the key. An attacker can impersonate a device or decrypt recorded traffic. RSA 1024 bit, not encrypted</p><p><b>Fix:</b> Generate keys on the device at first boot. Revoke certificates that used this key.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Fixed SSH host key (ssh-dss)</h3>
+<p class="meta"><code>02-squashfs/etc/dropbear/dropbear_dss_host_key</code> · CWE-321 · OWASP I7 · ETSI 5.4 · confidence confirmed</p>
+<pre>ssh-dss key, SHA-256 0bde1f83da52c77eb23874c358e2921a2c9c5ce13e750660fa3295e01b8ed85c</pre><p>Every device presents the same SSH identity, so man-in-the-middle attacks go unnoticed.</p><p><b>Fix:</b> Delete host keys from the image and generate them at first boot.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Fixed SSH host key (ssh-rsa)</h3>
+<p class="meta"><code>02-squashfs/etc/dropbear/dropbear_rsa_host_key</code> · CWE-321 · OWASP I7 · ETSI 5.4 · confidence confirmed</p>
+<pre>ssh-rsa key, SHA-256 c956f05676b1496bdc1324146729a9946b2e05b83b1e0444f421211bd2e56b68</pre><p>Every device presents the same SSH identity, so man-in-the-middle attacks go unnoticed.</p><p><b>Fix:</b> Delete host keys from the image and generate them at first boot.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;SNMP read community &#39;public&#39;</h3>
+<p class="meta"><code>02-squashfs/etc/default-config:380</code> · CWE-1392 · OWASP I2 · ETSI 5.1 · confidence confirmed</p>
+<pre>02-squashfs/etc/default-config:380  system:remoteSettings:readOnlyCommunity public
+02-squashfs/etc/snmpd.conf:16  rocommunity  public</pre><p>&#39;public&#39; and &#39;private&#39; let anyone on the network read or change the configuration.</p><p><b>Fix:</b> Disable SNMP v1/v2c or require SNMPv3 with unique credentials.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Stored password &#39;password&#39;</h3>
+<p class="meta"><code>02-squashfs/etc/default-config:9</code> · CWE-1392 · OWASP I1 · ETSI 5.1 · confidence high</p>
+<pre>02-squashfs/etc/default-config:9  system:basicSettings:adminPasswd password</pre><p>A default password that is the same on every device is the most common way IoT devices are taken over.</p><p><b>Fix:</b> Generate a unique default per device, or force the user to choose a password during setup.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;13 of 13 components are outdated</h3>
+<p class="meta"><code>02-squashfs/bin/busybox</code> · CWE-1104 · OWASP I5 · ETSI 5.3 · confidence high</p>
+<pre>BusyBox 1.11.0  (02-squashfs/bin/busybox)
+dnsmasq 2.41  (02-squashfs/usr/local/sbin/dnsmasq)
+Dropbear SSH 0.51  (02-squashfs/usr/sbin/dropbear)
+hostapd 0.5.9  (02-squashfs/usr/local/bin/hostapd)
+lighttpd 1.4.18  (02-squashfs/sbin/lighttpd)
+Linux kernel 2.6.23  (03-kernel/kernel.bin)
+Net-SNMP 5.4.2.1  (02-squashfs/lib/libnetsnmp.so.15.1.2)
+OpenSSL 0.9.8l  (02-squashfs/sbin/lighttpd)
+PHP 5.2.3  (02-squashfs/usr/local/bin/php)
+Prototype JS 1.6.0  (02-squashfs/home/www/include/scripts/prototype.js)
+uClibc 0.9.29  (02-squashfs/lib/ld-uClibc-0.9.29.so)
+wpa_supplicant 0.5.8  (02-squashfs/usr/local/bin/wpa_supplicant)
+zlib 1.2.3  (02-squashfs/lib/libz.so.1.2.3)</pre><p>These versions are older than the oldest release that a new product should ship, so fixes are missing.</p><p><b>Fix:</b> Move to a supported release and plan regular updates.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;BusyBox 1.11.0: 17 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/bin/busybox</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2018-1000517  CVSS 9.8  EPSS 32.3%  BusyBox project BusyBox wget version prior to commit 8e2174e9bd836e53c8b9c6e00d1bc6e2a718686e contains a Buffe
+CVE-2016-2148  CVSS 9.8  EPSS 27.1%  Heap-based buffer overflow in the DHCP client (udhcpc) in BusyBox before 1.25.0 allows remote attackers to hav
+CVE-2022-48174  CVSS 9.8  EPSS 3.2%  There is a stack overflow vulnerability in ash.c:6030 in busybox before 1.35. In the environment of Internet o
+CVE-2017-16544  CVSS 8.8  EPSS 6.1%  In the add_match function in libbb/lineedit.c in BusyBox through 1.27.2, the tab autocomplete feature of the s
+CVE-2022-28391  CVSS 8.8  EPSS 3.5%  BusyBox through 1.35.0 allows remote attackers to execute arbitrary code if netstat is used to print a DNS PTR
+CVE-2018-1000500  CVSS 8.1  EPSS 2.5%  Busybox contains a Missing SSL certificate validation vulnerability in The &#34;busybox wget&#34; applet that can resu
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Prototype JS 1.6.0: 1 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/home/www/include/scripts/prototype.js</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2008-7220  CVSS 7.5  EPSS 13.4%  Unspecified vulnerability in Prototype JavaScript framework (prototypejs) before 1.6.0.2 allows attackers to m</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;uClibc 0.9.29: 2 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/lib/ld-uClibc-0.9.29.so</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2022-30295  CVSS 6.5  EPSS 11.2%  uClibc-ng through 1.0.40 and uClibc through 0.9.33.2 use predictable DNS transaction IDs that may lead to DNS 
+CVE-2021-43523  CVSS 9.6  EPSS 3.1%  In uClibc and uClibc-ng before 1.0.39, incorrect handling of special characters in domain names returned by DN</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Net-SNMP 5.4.2.1: 18 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/lib/libnetsnmp.so.15.1.2</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2025-68615  CVSS 9.8  EPSS 44.7%  net-snmp is a SNMP application library, tools and daemon. Prior to versions 5.9.5 and 5.10.pre2, a specially c
+CVE-2015-5621  CVSS 7.5  EPSS 38.3%  The snmp_pdu_parse function in snmp_api.c in net-snmp 5.7.2 and earlier does not remove the varBind variable i
+CVE-2018-18065  CVSS 6.5  EPSS 17.7%  _set_key in agent/helpers/table_container.c in Net-SNMP before 5.8 has a NULL Pointer Exception bug that can b
+CVE-2020-15861  CVSS 7.8  EPSS 0.5%  Net-SNMP through 5.7.3 allows Escalation of Privileges because of UNIX symbolic link (symlink) following.
+CVE-2020-15862  CVSS 7.8  EPSS 0.4%  Net-SNMP through 5.8 has Improper Privilege Management because SNMP WRITE access to the EXTEND MIB provides th
+CVE-2018-18066  CVSS 7.5  EPSS 3.5%  snmp_oid_compare in snmplib/snmp_api.c in Net-SNMP before 5.8 has a NULL Pointer Exception bug that can be use
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;zlib 1.2.3: 7 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/lib/libz.so.1.2.3</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2018-25032  CVSS 7.5  EPSS 51.7%  zlib before 1.2.12 allows memory corruption when deflating (i.e., when compressing) if the input has many dist
+CVE-2022-37434  CVSS 9.8  EPSS 19.2%  zlib through 1.2.12 has a heap-based buffer over-read or buffer overflow in inflate in inflate.c via a large g
+CVE-2016-9841  CVSS 9.8  EPSS 7.5%  inffast.c in zlib 1.2.8 might allow context-dependent attackers to have unspecified impact by leveraging impro
+CVE-2016-9843  CVSS 9.8  EPSS 6.0%  The crc32_big function in crc32.c in zlib 1.2.8 might allow context-dependent attackers to have unspecified im
+CVE-2023-45853  CVSS 9.8  EPSS 3.4%  MiniZip in zlib through 1.3 has an integer overflow and resultant heap-based buffer overflow in zipOpenNewFile
+CVE-2016-9840  CVSS 8.8  EPSS 4.9%  inftrees.c in zlib 1.2.8 might allow context-dependent attackers to have unspecified impact by leveraging impr
+... and 1 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;hostapd 0.5.9: 27 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/hostapd</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2020-12695  CVSS 7.5  EPSS 15.2%  The Open Connectivity Foundation UPnP specification before 2020-04-17 does not forbid the acceptance of a subs
+CVE-2022-23303  CVSS 9.8  EPSS 3.3%  The implementations of SAE in hostapd before 2.10 and wpa_supplicant before 2.10 are vulnerable to side channe
+CVE-2022-23304  CVSS 9.8  EPSS 2.0%  The implementations of EAP-pwd in hostapd before 2.10 and wpa_supplicant before 2.10 are vulnerable to side-ch
+CVE-2017-13082  CVSS 8.1  EPSS 4.9%  Wi-Fi Protected Access (WPA and WPA2) that supports IEEE 802.11r allows reinstallation of the Pairwise Transie
+CVE-2019-9497  CVSS 8.1  EPSS 5.0%  The implementations of EAP-PWD in hostapd EAP Server and wpa_supplicant EAP Peer do not validate the scalar an
+CVE-2019-9498  CVSS 8.1  EPSS 2.2%  The implementations of EAP-PWD in hostapd EAP Server, when built against a crypto library missing explicit val
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;wpa_supplicant 0.5.8: 22 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/wpa_supplicant</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2022-23303  CVSS 9.8  EPSS 3.3%  The implementations of SAE in hostapd before 2.10 and wpa_supplicant before 2.10 are vulnerable to side channe
+CVE-2022-23304  CVSS 9.8  EPSS 2.0%  The implementations of EAP-pwd in hostapd before 2.10 and wpa_supplicant before 2.10 are vulnerable to side-ch
+CVE-2017-13082  CVSS 8.1  EPSS 4.9%  Wi-Fi Protected Access (WPA and WPA2) that supports IEEE 802.11r allows reinstallation of the Pairwise Transie
+CVE-2019-9497  CVSS 8.1  EPSS 5.0%  The implementations of EAP-PWD in hostapd EAP Server and wpa_supplicant EAP Peer do not validate the scalar an
+CVE-2019-9498  CVSS 8.1  EPSS 2.2%  The implementations of EAP-PWD in hostapd EAP Server, when built against a crypto library missing explicit val
+CVE-2019-9499  CVSS 8.1  EPSS 2.2%  The implementations of EAP-PWD in wpa_supplicant EAP Peer, when built against a crypto library missing explici
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Dropbear SSH 0.51: 14 known vulnerabilities</h3>
+<p class="meta"><code>02-squashfs/usr/sbin/dropbear</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2023-48795  CVSS 5.9  EPSS 94.2%  The SSH transport protocol with certain OpenSSH extensions, found in OpenSSH before 9.6 and other products, al
+CVE-2016-3116  CVSS 6.4  EPSS 19.8%  CRLF injection vulnerability in Dropbear SSH before 2016.72 allows remote authenticated users to bypass intend
+CVE-2016-7406  CVSS 9.8  EPSS 10.5%  Format string vulnerability in Dropbear SSH before 2016.74 allows remote attackers to execute arbitrary code v
+CVE-2016-7407  CVSS 9.8  EPSS 6.0%  The dropbearconvert command in Dropbear SSH before 2016.74 allows attackers to execute arbitrary code via a cr
+CVE-2016-7408  CVSS 8.8  EPSS 4.3%  The dbclient in Dropbear SSH before 2016.74 allows remote attackers to execute arbitrary code via a crafted (1
+CVE-2017-9078  CVSS 8.8  EPSS 5.5%  The server in Dropbear before 2017.75 might allow post-authentication root remote code execution because of a 
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Linux kernel 2.6.23: 3688 known vulnerabilities</h3>
+<p class="meta"><code>03-kernel/kernel.bin</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2013-6282  CVSS 8.8  EPSS 39.7%  KEV  The (1) get_user and (2) put_user API functions in the Linux kernel before 3.5.5 on the v6k and v7 ARM platfor
+CVE-2013-2094  CVSS 8.4  EPSS 0.0%  KEV  The perf_swevent_init function in kernel/events/core.c in the Linux kernel before 3.8.9 uses an incorrect inte
+CVE-2021-22555  CVSS 8.3  EPSS 0.0%  KEV  A heap out-of-bounds write affecting Linux since v2.6.19-rc1 was discovered in net/netfilter/x_tables.c. This 
+CVE-2010-3904  CVSS 7.8  EPSS 0.0%  KEV  The rds_page_copy_user function in net/rds/page.c in the Reliable Datagram Sockets (RDS) protocol implementati
+CVE-2013-2596  CVSS 7.8  EPSS 0.0%  KEV  Integer overflow in the fb_mmap function in drivers/video/fbmem.c in the Linux kernel before 3.8.9, as used in
+CVE-2014-3153  CVSS 7.8  EPSS 0.0%  KEV  The futex_requeue function in kernel/futex.c in the Linux kernel through 3.14.5 does not ensure that calls hav
+... and 8 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature. Most kernel entries concern drivers or features that this device may not have. Known to be exploited: CVE-2013-6282, CVE-2013-2094, CVE-2021-22555, CVE-2010-3904, CVE-2013-2596.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Telnet server can be started by the program telnet</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/telnet</code> · CWE-319 · OWASP I2 · ETSI 5.6 · confidence medium</p>
+<pre>/sbin/start-stop-daemon  -S -x /usr/sbin/telnetd</pre><p>Telnet sends passwords in clear text and is the main target of IoT botnets such as Mirai.</p><p><b>Fix:</b> Remove telnetd from the image. Use SSH with keys, disabled by default.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;37 of 37 network programs lack exploit protections</h3>
+<p class="meta"><code>02-squashfs/usr/bin/wifidog</code> · CWE-1395 · OWASP I5 · ETSI 5.6 · confidence confirmed</p>
+<pre>02-squashfs/usr/bin/wifidog: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/local/bin/bridge_and_vlan_translator: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/local/bin/client_bridge_tr: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/local/bin/sc_radio: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/local/bin/ssh: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/local/bin/telnet: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/sbin/cli: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/sbin/configd: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/local/bin/nmbd_tr: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/local/bin/syslog: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/local/bin/timezone: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/local/bin/dns: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/local/bin/password: missing NX, CANARY, PIE, RELRO
+02-squashfs/usr/sbin/nmbd: missing NX, CANARY, PIE, RELRO
+... and 23 more</pre><p>Without NX, stack canaries, PIE and RELRO, a memory bug is much easier to turn into code execution. Share of all programs with protection: NX 0%, CANARY 0%, PIE 13%, FORTIFY 0%, RELRO 4%.</p><p><b>Fix:</b> Build with -fstack-protector-strong -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Weak or expired certificate</h3>
+<p class="meta"><code>02-squashfs/etc/server.pem</code> · CWE-295 · OWASP I7 · ETSI 5.5 · confidence confirmed</p>
+<pre>CN=Netgear HTTPS,L=Sunnyvale,ST=CA,C=US: RSA key has only 1024 bits, signed with SHA1, expired on 2019-04-01</pre><p>Short keys, MD5/SHA-1 signatures and expired certificates undermine TLS.</p><p><b>Fix:</b> Issue per-device certificates with RSA 2048+ or ECDSA P-256 and SHA-256.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Default Wi-Fi key or shared secret &#39;sharedsecret&#39;</h3>
+<p class="meta"><code>02-squashfs/etc/default-config:32</code> · CWE-312 · OWASP I1 · ETSI 5.4 · confidence high</p>
+<pre>02-squashfs/etc/default-config:32  system:staSettings:staSettingTable:wlan0:sta0:presharedKey sharedsecret
+02-squashfs/etc/default-config:39  system:staSettings:staSettingTable:wlan0:sta0:wepPassPhrase sharedsecret
+02-squashfs/etc/default-config:94  system:vapSettings:vapSettingTable:wlan0:vap0:presharedKey sharedsecret
+02-squashfs/etc/default-config:101  system:vapSettings:vapSettingTable:wlan0:vap0:wepPassPhrase sharedsecret
+02-squashfs/etc/default-config:116  system:vapSettings:vapSettingTable:wlan0:vap1:presharedKey sharedsecret
+02-squashfs/etc/default-config:123  system:vapSettings:vapSettingTable:wlan0:vap1:wepPassPhrase sharedsecret
+02-squashfs/etc/default-config:138  system:vapSettings:vapSettingTable:wlan0:vap2:presharedKey sharedsecret
+02-squashfs/etc/default-config:145  system:vapSettings:vapSettingTable:wlan0:vap2:wepPassPhrase sharedsecret
+02-squashfs/etc/default-config:160  system:vapSettings:vapSettingTable:wlan0:vap3:presharedKey sharedsecret
+02-squashfs/etc/default-config:167  system:vapSettings:vapSettingTable:wlan0:vap3:wepPassPhrase sharedsecret
+02-squashfs/etc/default-config:182  system:vapSettings:vapSettingTable:wlan0:vap4:presharedKey sharedsecret
+02-squashfs/etc/default-config:189  system:vapSettings:vapSettingTable:wlan0:vap4:wepPassPhrase sharedsecret</pre><p>Default Wi-Fi keys and shared secrets are public knowledge once the firmware is unpacked. Found 32 times in 2 files.</p><p><b>Fix:</b> Leave the secret empty and make the feature unusable until the owner sets one.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;49 world-writable files</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/80211debug</code> · CWE-732 · OWASP I9 · ETSI 5.6 · confidence high</p>
+<pre>02-squashfs/usr/local/bin/80211debug
+02-squashfs/usr/local/bin/TZ.sh
+02-squashfs/usr/local/bin/art.sh
+02-squashfs/usr/local/bin/assign_static_ip
+02-squashfs/usr/local/bin/athdebug
+02-squashfs/usr/local/bin/awddebug
+02-squashfs/usr/local/bin/bridge_and_vlan_translator
+02-squashfs/usr/local/bin/capture_app
+02-squashfs/usr/local/bin/client_bridge_tr
+02-squashfs/usr/local/bin/date.sh
+02-squashfs/usr/local/bin/destroy_secondary_ip
+02-squashfs/usr/local/bin/dhcp
+02-squashfs/usr/local/bin/dns
+02-squashfs/usr/local/bin/dumpregs
+... and 26 more</pre><p>Any process can change these files, which helps an attacker to stay on the device.</p><p><b>Fix:</b> Remove write permission for others and mount the root file system read-only.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;wifidog: unsafe C functions on network data</h3>
+<p class="meta"><code>02-squashfs/usr/bin/wifidog</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: execvp, fscanf, popen, sprintf, sscanf, strcpy
+Reasons: 6 unsafe functions; handles network data; missing NX, canary, PIE, RELRO; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;bridge_and_vlan_translator: unsafe C functions on network data</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/bridge_and_vlan_translator</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: fscanf, popen, sprintf, strcat, strcpy, system
+Reasons: 6 unsafe functions; handles network data; missing NX, canary, PIE, RELRO; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;client_bridge_tr: unsafe C functions on network data</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/client_bridge_tr</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: fscanf, popen, sprintf, strcat, strcpy, system
+Reasons: 6 unsafe functions; handles network data; missing NX, canary, PIE, RELRO; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;sc_radio: unsafe C functions on network data</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/sc_radio</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: fscanf, popen, sprintf, strcat, strcpy, system
+Reasons: 6 unsafe functions; handles network data; missing NX, canary, PIE, RELRO; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;ssh: unsafe C functions on network data</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/ssh</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: fscanf, popen, strcat, strcpy, system
+Reasons: 5 unsafe functions; handles network data; missing NX, canary, PIE, RELRO; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Admin pages are also served without TLS</h3>
+<p class="meta"><code>02-squashfs/etc/lighttpd.conf</code> · CWE-319 · OWASP I7 · ETSI 5.5 · confidence medium</p>
+<pre>TLS is only set for: $SERVER[&#34;socket&#34;] == &#34;0.0.0.0:443&#34;</pre><p>Admin passwords and session cookies cross the network in clear text.</p><p><b>Fix:</b> Serve the admin interface over HTTPS with a per-device certificate.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;tftp downloads over an unprotected channel</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/art.sh:44</code> · CWE-494 · OWASP I4 · ETSI 5.7 · confidence medium</p>
+<pre>02-squashfs/usr/local/bin/art.sh:44  tftp $1 -g -r $ART_MODULE
+02-squashfs/usr/local/bin/art.sh:49  tftp $1 -g -r $APPLICATION
+02-squashfs/usr/local/bin/firmware-upgrade-tftp:11  tftp -g -l /tmp/firmware.tar -r $1 $2</pre><p>Files fetched over HTTP, FTP or TFTP can be replaced in transit.</p><p><b>Fix:</b> Use HTTPS and verify a signature before installing anything.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Dynamic code evaluation</h3>
+<p class="meta"><code>02-squashfs/home/www/include/libs/Smarty.class.php:996</code> · CWE-95 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>return eval($code);</pre><p>eval turns any input that reaches it into code.</p><p><b>Fix:</b> Replace eval with explicit logic.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Program contains a command that starts a telnet server</h3>
+<p class="meta"><code>02-squashfs/usr/local/bin/telnet</code> · CWE-506 · OWASP I9 · ETSI 5.6 · confidence medium</p>
+<pre>0x468e: &#39;/usr/sbin/telnetd &#39;
+0x4692: &#39;/sbin/telnetd &#39;</pre><p>The file matches a pattern seen in backdoors, malware or debug builds.</p><p><b>Fix:</b> Review the file by hand.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;wr_mfg_data: shell commands built from variable data in cal_cksum_n_wr</h3>
+<p class="meta"><code>02-squashfs/usr/bin/wr_mfg_data</code> · CWE-78 · OWASP I3 · ETSI 5.13 · confidence low</p>
+<pre>cal_cksum_n_wr, 00401478: system(): the command is a stack buffer</pre><p>Ghidra shows a call whose argument is not a constant. Whether an attacker controls it needs a manual check.</p><p><b>Fix:</b> Trace the argument back to its source, then validate or bound it.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;wr_mfg_data: variable data copied into stack buffers in cal_cksum_n_wr</h3>
+<p class="meta"><code>02-squashfs/usr/bin/wr_mfg_data</code> · CWE-78 · OWASP I3 · ETSI 5.13 · confidence low</p>
+<pre>cal_cksum_n_wr, 00401478: system(): the command is a stack buffer</pre><p>Ghidra shows a call whose argument is not a constant. Whether an attacker controls it needs a manual check.</p><p><b>Fix:</b> Trace the argument back to its source, then validate or bound it.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;SNMP agent present (snmpd)</h3>
+<p class="meta"><code>02-squashfs/usr/local/sbin/snmpd</code> · CWE-1188 · OWASP I2 · ETSI 5.6 · confidence high</p>
+<p>The program is in the image. No start command was found, but another component may launch it.</p><p><b>Fix:</b> Remove programs that the product does not need.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;4 more keys or secrets in configuration files</h3>
+<p class="meta"><code>02-squashfs/etc/default-config:35</code> · CWE-312 · OWASP I1 · ETSI 5.4 · confidence medium</p>
+<pre>02-squashfs/etc/default-config:35  system:staSettings:staSettingTable:wlan0:sta0:wepKey1 b6e6806317
+02-squashfs/etc/default-config:36  system:staSettings:staSettingTable:wlan0:sta0:wepKey2 8e6076fdbe
+02-squashfs/etc/default-config:37  system:staSettings:staSettingTable:wlan0:sta0:wepKey3 6acee09e76
+02-squashfs/etc/default-config:38  system:staSettings:staSettingTable:wlan0:sta0:wepKey4 e617b53cb2</pre><p>Default Wi-Fi keys and shared secrets are public knowledge once the firmware is unpacked.</p><p><b>Fix:</b> Leave the secret empty and make the feature unusable until the owner sets one.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;32 remote addresses without encryption</h3>
+<p class="meta"><code>02-squashfs/home/www/LOCOMATE_11p/UserGuide.html</code> · CWE-200 · OWASP I6 · ETSI 5.5 · confidence medium</p>
+<pre>ftp://downloads.netgear.com/files/wag302v2_ref_man_15may06.pdf
+http://creativecommons.org/licenses/LGPL/2.1/
+http://dean.edwards.name/weblog/2005/10/add-event/
+http://dev.rubyonrails.org/ticket/11434
+http://diveintomark.org/
+http://encytemedia.com/
+http://encytemedia.com/event-selectors/
+http://internet.e-mail
+http://kbserver.netgear.com/products/WNAP320.asp
+http://livepipe.net/projects/control_modal/
+http://manufacturer.url.here
+http://mir.aculo.us
+http://model.url.here
+http://my.netgear.com/NetgearWS/Product.asmx/IsProductExist
+... and 18 more</pre><p>Useful to learn which servers the device contacts.</p><p><b>Fix:</b> Document every remote endpoint and use HTTPS for all of them.</p></div>
+<h2>Components (SBOM)</h2><table><tr><th>Component</th><th>Version</th><th class="num">Known CVEs</th><th class="num">Highest CVSS</th><th>Status</th><th>Found in</th></tr>
+<tr><td>BusyBox</td><td>1.11.0</td><td class="num">17</td><td class="num">9.8</td><td>Outdated</td><td class="mute">02-squashfs/bin/busybox</td></tr><tr><td>dnsmasq</td><td>2.41</td><td class="num">29</td><td class="num">9.8</td><td>Outdated</td><td class="mute">02-squashfs/usr/local/sbin/dnsmasq</td></tr><tr><td>Dropbear SSH</td><td>0.51</td><td class="num">14</td><td class="num">9.8</td><td>Outdated</td><td class="mute">02-squashfs/usr/sbin/dropbear</td></tr><tr><td>hostapd</td><td>0.5.9</td><td class="num">27</td><td class="num">9.8</td><td>Outdated</td><td class="mute">02-squashfs/usr/local/bin/hostapd</td></tr><tr><td>lighttpd</td><td>1.4.18</td><td class="num">17</td><td class="num">9.8</td><td>Outdated</td><td class="mute">02-squashfs/sbin/lighttpd</td></tr><tr><td>Linux kernel</td><td>2.6.23</td><td class="num">3688</td><td class="num">10.0</td><td>Outdated</td><td class="mute">03-kernel/kernel.bin</td></tr><tr><td>Net-SNMP</td><td>5.4.2.1</td><td class="num">18</td><td class="num">9.8</td><td>Outdated</td><td class="mute">02-squashfs/lib/libnetsnmp.so.15.1.2</td></tr><tr><td>OpenSSL</td><td>0.9.8l</td><td class="num">72</td><td class="num">10.0</td><td>Outdated</td><td class="mute">02-squashfs/sbin/lighttpd</td></tr><tr><td>PHP</td><td>5.2.3</td><td class="num">347</td><td class="num">10.0</td><td>Outdated</td><td class="mute">02-squashfs/usr/local/bin/php</td></tr><tr><td>Prototype JS</td><td>1.6.0</td><td class="num">1</td><td class="num">7.5</td><td>Outdated</td><td class="mute">02-squashfs/home/www/include/scripts/prototype.js</td></tr><tr><td>uClibc</td><td>0.9.29</td><td class="num">2</td><td class="num">9.6</td><td>Outdated</td><td class="mute">02-squashfs/lib/ld-uClibc-0.9.29.so</td></tr><tr><td>wpa_supplicant</td><td>0.5.8</td><td class="num">22</td><td class="num">9.8</td><td>Outdated</td><td class="mute">02-squashfs/usr/local/bin/wpa_supplicant</td></tr><tr><td>zlib</td><td>1.2.3</td><td class="num">7</td><td class="num">9.8</td><td>Outdated</td><td class="mute">02-squashfs/lib/libz.so.1.2.3</td></tr></table>
+<h2>Decompiled code (Ghidra)</h2><p><code>02-squashfs/usr/bin/wr_mfg_data</code>: 63 functions, 1 dangerous calls with variable data.</p>
+<h3>cal_cksum_n_wr</h3><pre>00401478: system(): the command is a stack buffer
+</pre><h2>How this was made</h2><table><tr><th>Step</th><th>Result</th><th class="num">Seconds</th></tr><tr><td>Identify</td><td>5.3 MB, mean entropy 7.90</td><td class="num">1.3</td></tr><tr><td>Unpack</td><td>1217 files in 3 parts, 32.9 MB</td><td class="num">4.3</td></tr><tr><td>Inventory</td><td>1217 entries, 122 binaries, MIPS 32-bit big endian</td><td class="num">1.3</td></tr><tr><td>Credentials</td><td>27 accounts, 2 open or cracked, 11 stored secrets</td><td class="num">2.8</td></tr><tr><td>Keys</td><td>3 private keys, 1 certificates</td><td class="num">5.0</td></tr><tr><td>Services</td><td>9 services, 2 started by scripts</td><td class="num">1.7</td></tr><tr><td>Web code</td><td>242 files read, 32 system calls in web code</td><td class="num">4.7</td></tr><tr><td>Patterns</td><td>1 YARA matches, 34 addresses</td><td class="num">8.9</td></tr><tr><td>Components</td><td>13 components, 13 outdated</td><td class="num">4.0</td></tr><tr><td>Binaries</td><td>68 programs, 37 handle network data</td><td class="num">0.9</td></tr><tr><td>Vulnerabilities</td><td>4261 known vulnerabilities in 13 components</td><td class="num">3.2</td></tr><tr><td>Ghidra</td><td>wr_mfg_data: 1 calls to review</td><td class="num">18.8</td></tr></table>
+<p class="mute">SHA-256 9524aa1fa74cdf03ba045d99d389d8911e276f449a7c1ca660b13f5bb6197e02. The analysis is static: nothing in the image was run. Vulnerabilities are matched by version number, so a vendor fix without a new version number is not visible. Results marked with low or medium confidence need a manual check.</p>
+</body></html>

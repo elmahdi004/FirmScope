@@ -1,0 +1,103 @@
+.headline1 {
+    font-family: Verdana , Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	font-weight: bold;
+	color: #656565;
+}
+
+.headline2 {
+    font-family: Verdana , Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #656565;
+}
+
+.MainBody1{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #000000;
+}
+
+.MainBody2 {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: normal;
+	color: #000000;
+}
+
+.TertiaryNavActive {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #C5003D;
+}
+
+.TertiaryNav {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #656565;
+	text-decoration: none;
+}
+
+.FourthLevelNav {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: normal;
+	color: #656565;
+}
+.FourthLevelNavActive {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: normal;
+	color: #C5003D;
+}
+
+.InstructionalText {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: normal;
+	color: #666f74;
+}
+
+.CopyrightLine {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: normal;
+	color: #656565;
+}
+
+.TableHeaders {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.TableBody {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: normal;
+	color: #000000;
+}
+
+.LayerHeadline{
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #656565;
+}
+
+.UtilityLinkActive{
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #C5003D;
+}
+.UtilityLink {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #656565;
+}

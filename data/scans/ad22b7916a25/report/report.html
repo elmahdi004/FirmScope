@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Firmware security report: TP-Link TL-WR840N</title>
+<style>
+@page{size:A4;margin:16mm 14mm;@bottom-left{content:"FirmScope 1.0.0";font:8pt sans-serif;color:#666}@bottom-right{content:counter(page) " / " counter(pages);font:8pt sans-serif;color:#666}}
+:root{--ink:#191919;--mute:#666;--line:#e2e2e2;--critical:#dc3c3d;--high:#c2571f;--medium:#8a6100;--low:#1b64be;--info:#666}
+*{box-sizing:border-box}body{font:10pt/1.5 system-ui,"Segoe UI",sans-serif;color:var(--ink);margin:0 auto;max-width:900px;padding:24px}
+@media print{body{padding:0;max-width:none}}h1{font-size:21pt;line-height:1.2;margin:0 0 4px}h2{font-size:14pt;margin:28px 0 8px;break-after:avoid}h3{font-size:11pt;margin:0;break-after:avoid}
+p{margin:4px 0}.mute{color:var(--mute)}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:600;color:var(--mute);font-size:9pt}.keep{white-space:nowrap;overflow-wrap:normal}.num{text-align:right;font-variant-numeric:tabular-nums}
+pre{background:#f6f6f6;border-radius:6px;padding:8px 10px;font:8.5pt/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.top{display:flex;gap:28px;align-items:flex-end;margin:18px 0;flex-wrap:wrap}.score{font-size:38pt;font-weight:650;line-height:1}
+.sev{font-weight:650}.critical{color:var(--critical)}.high{color:var(--high)}.medium{color:var(--medium)}.low{color:var(--low)}.info{color:var(--info)}
+.f{border-top:1px solid var(--line);padding:12px 0;break-inside:avoid-page}.meta{font-size:9pt;color:var(--mute)}code{font-family:ui-monospace,Consolas,monospace;font-size:9pt}
+</style></head><body>
+<h1>TP-Link TL-WR840N</h1>
+<p class="mute">Firmware security report for TP-Link TL-WR840N . Scanned 2026-12-22 15:56.</p>
+<div class="top"><div><div class="score">87<span class="mute" style="font-size:16pt"> / 100</span></div>Risk score, grade F</div>
+<div><div><span class="sev critical">2 critical</span></div><div><span class="sev high">9 high</span></div><div><span class="sev medium">14 medium</span></div><div><span class="sev low">4 low</span></div><div><span class="sev info">0 info</span></div></div>
+<div><b>Procurement verdict: Reject</b><br><span class="mute">MIPS 32-bit little endian, 480 files, 7 components, 108 known CVEs and 3980 for the Linux kernel, 15 known to be exploited</span></div></div>
+<h2>Procurement checks</h2><p class="mute">The section numbers refer to ETSI EN 303 645, the European baseline for consumer IoT security.</p><table><tr><th style="width:34%">Check</th><th class="keep">ETSI</th><th class="keep">Result</th><th>Reasons</th></tr>
+<tr><td>No default, empty or hard-coded passwords</td><td class="keep">5.1</td><td class="keep sev critical">Failed</td><td class="mute">Password of &#39;admin&#39; is &#39;1234&#39; (03-squashfs/etc/passwd.bak); Stored password &#39;91258045&#39; (04-config/device-config.xml); Stored password &#39;admin&#39; (03-squashfs/web/help/RestoreDefaultCfgHelpRpm.htm)</td></tr><tr><td>No private keys shared between devices</td><td class="keep">5.4</td><td class="keep sev low">Passed</td><td class="mute"></td></tr><tr><td>No telnet or other unprotected remote access</td><td class="keep">5.6</td><td class="keep sev low">Passed</td><td class="mute"></td></tr><tr><td>No command injection in the web interface</td><td class="keep">5.13</td><td class="keep sev low">Passed</td><td class="mute"></td></tr><tr><td>No vulnerability known to be exploited (CISA KEV)</td><td class="keep">5.3</td><td class="keep sev critical">Failed</td><td class="mute">CVE-2013-2094; CVE-2013-2596; CVE-2013-6282</td></tr><tr><td>All components up to date</td><td class="keep">5.3</td><td class="keep sev medium">Condition</td><td class="mute">BusyBox 1.19.2; Dropbear SSH 2012.55; Linux kernel 2.6.36</td></tr><tr><td>Admin interface protected by TLS</td><td class="keep">5.5</td><td class="keep sev medium">Condition</td><td class="mute">Web server httpd has no TLS support (03-squashfs/usr/bin/httpd)</td></tr><tr><td>No open serial shell</td><td class="keep">5.6</td><td class="keep sev medium">Condition</td><td class="mute">Serial console opens a shell without login (03-squashfs/etc/inittab)</td></tr><tr><td>Network programs built with protections</td><td class="keep">5.6</td><td class="keep sev medium">Condition</td><td class="mute">36 of 36 network programs lack exploit protections (03-squashfs/usr/bin/cos)</td></tr></table>
+<h2>Findings</h2>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;Password of &#39;admin&#39; is &#39;1234&#39;</h3>
+<p class="meta"><code>03-squashfs/etc/passwd.bak:1</code> · CWE-798 · OWASP I1 · ETSI 5.1 · confidence confirmed</p>
+<pre>admin:$1$$iC.dUsGpxNNJGeOm1dFio/:0:0:root:/:/bin/sh</pre><p>The hash is identical on every device with this firmware, and the password is in a short public word list. The MD5-crypt hash was matched with a list of common device passwords.</p><p><b>Fix:</b> Remove the static account. Set a unique password per device, stored as a salted yescrypt or bcrypt hash.</p></div>
+<div class="f"><h3><span class="sev critical">Critical</span> &nbsp;Portable UPnP SDK 1.3.1: 18 known vulnerabilities</h3>
+<p class="meta"><code>03-squashfs/usr/bin/wscd</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2012-5958  CVSS 10.0  EPSS 83.2%  Stack-based buffer overflow in the unique_service_name function in ssdp/ssdp_server.c in the SSDP parser in th
+CVE-2012-5959  CVSS 10.0  EPSS 50.2%  Stack-based buffer overflow in the unique_service_name function in ssdp/ssdp_server.c in the SSDP parser in th
+CVE-2012-5961  CVSS 10.0  EPSS 36.9%  Stack-based buffer overflow in the unique_service_name function in ssdp/ssdp_server.c in the SSDP parser in th
+CVE-2012-5962  CVSS 10.0  EPSS 36.9%  Stack-based buffer overflow in the unique_service_name function in ssdp/ssdp_server.c in the SSDP parser in th
+CVE-2012-5963  CVSS 10.0  EPSS 36.9%  Stack-based buffer overflow in the unique_service_name function in ssdp/ssdp_server.c in the SSDP parser in th
+CVE-2012-5965  CVSS 10.0  EPSS 36.9%  Stack-based buffer overflow in the unique_service_name function in ssdp/ssdp_server.c in the SSDP parser in th
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Serial console opens a shell without login</h3>
+<p class="meta"><code>03-squashfs/etc/inittab:2</code> · CWE-306 · OWASP I10 · ETSI 5.6 · confidence confirmed</p>
+<pre>ttyS1::respawn:/bin/sh</pre><p>Anyone with physical access to the UART pins gets a root shell.</p><p><b>Fix:</b> Remove the console entry from inittab in production builds, or require a login.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;7 of 7 components are outdated</h3>
+<p class="meta"><code>03-squashfs/bin/busybox</code> · CWE-1104 · OWASP I5 · ETSI 5.3 · confidence high</p>
+<pre>BusyBox 1.19.2  (03-squashfs/bin/busybox)
+Dropbear SSH 2012.55  (03-squashfs/usr/bin/dropbearmulti)
+Linux kernel 2.6.36  (01-kernel/kernel.bin)
+Portable UPnP SDK 1.3.1  (03-squashfs/usr/bin/wscd)
+Portable UPnP SDK 1.6.19  (03-squashfs/lib/libupnp.so)
+PPP daemon 2.4.5  (03-squashfs/usr/sbin/pppd)
+U-Boot 1.1.3  ((raw image))</pre><p>These versions are older than the oldest release that a new product should ship, so fixes are missing.</p><p><b>Fix:</b> Move to a supported release and plan regular updates.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;U-Boot 1.1.3: 37 known vulnerabilities</h3>
+<p class="meta"><code>(raw image)</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2018-18439  CVSS 9.8  EPSS 2.0%  DENX U-Boot through 2018.09-rc1 has a remotely exploitable buffer overflow via a malicious TFTP server because
+CVE-2019-14192  CVSS 9.8  EPSS 2.8%  An issue was discovered in Das U-Boot through 2019.07. There is an unbounded memcpy when parsing a UDP packet 
+CVE-2019-14193  CVSS 9.8  EPSS 2.5%  An issue was discovered in Das U-Boot through 2019.07. There is an unbounded memcpy with an unvalidated length
+CVE-2019-14194  CVSS 9.8  EPSS 2.5%  An issue was discovered in Das U-Boot through 2019.07. There is an unbounded memcpy with a failed length check
+CVE-2019-14195  CVSS 9.8  EPSS 2.6%  An issue was discovered in Das U-Boot through 2019.07. There is an unbounded memcpy with unvalidated length at
+CVE-2019-14196  CVSS 9.8  EPSS 2.2%  An issue was discovered in Das U-Boot through 2019.07. There is an unbounded memcpy with a failed length check
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Linux kernel 2.6.36: 3980 known vulnerabilities</h3>
+<p class="meta"><code>01-kernel/kernel.bin</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2013-6282  CVSS 8.8  EPSS 39.7%  KEV  The (1) get_user and (2) put_user API functions in the Linux kernel before 3.5.5 on the v6k and v7 ARM platfor
+CVE-2013-2094  CVSS 8.4  EPSS 0.0%  KEV  The perf_swevent_init function in kernel/events/core.c in the Linux kernel before 3.8.9 uses an incorrect inte
+CVE-2021-22555  CVSS 8.3  EPSS 0.0%  KEV  A heap out-of-bounds write affecting Linux since v2.6.19-rc1 was discovered in net/netfilter/x_tables.c. This 
+CVE-2013-2596  CVSS 7.8  EPSS 0.0%  KEV  Integer overflow in the fb_mmap function in drivers/video/fbmem.c in the Linux kernel before 3.8.9, as used in
+CVE-2014-3153  CVSS 7.8  EPSS 0.0%  KEV  The futex_requeue function in kernel/futex.c in the Linux kernel through 3.14.5 does not ensure that calls hav
+CVE-2017-1000253  CVSS 7.8  EPSS 0.0%  KEV  Linux distributions that have not patched their long-term kernels with https://git.kernel.org/linus/a87938b2e2
+... and 8 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature. Most kernel entries concern drivers or features that this device may not have. Known to be exploited: CVE-2013-6282, CVE-2013-2094, CVE-2021-22555, CVE-2013-2596, CVE-2014-3153.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;BusyBox 1.19.2: 23 known vulnerabilities</h3>
+<p class="meta"><code>03-squashfs/bin/busybox</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2018-1000517  CVSS 9.8  EPSS 32.3%  BusyBox project BusyBox wget version prior to commit 8e2174e9bd836e53c8b9c6e00d1bc6e2a718686e contains a Buffe
+CVE-2016-2148  CVSS 9.8  EPSS 27.1%  Heap-based buffer overflow in the DHCP client (udhcpc) in BusyBox before 1.25.0 allows remote attackers to hav
+CVE-2022-48174  CVSS 9.8  EPSS 3.2%  There is a stack overflow vulnerability in ash.c:6030 in busybox before 1.35. In the environment of Internet o
+CVE-2017-16544  CVSS 8.8  EPSS 6.1%  In the add_match function in libbb/lineedit.c in BusyBox through 1.27.2, the tab autocomplete feature of the s
+CVE-2022-28391  CVSS 8.8  EPSS 3.5%  BusyBox through 1.35.0 allows remote attackers to execute arbitrary code if netstat is used to print a DNS PTR
+CVE-2018-1000500  CVSS 8.1  EPSS 2.5%  Busybox contains a Missing SSL certificate validation vulnerability in The &#34;busybox wget&#34; applet that can resu
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Portable UPnP SDK 1.6.19: 10 known vulnerabilities</h3>
+<p class="meta"><code>03-squashfs/lib/libupnp.so</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2016-6255  CVSS 7.5  EPSS 27.0%  Portable UPnP SDK (aka libupnp) before 1.6.21 allows remote attackers to write to arbitrary files in the webro
+CVE-2016-8863  CVSS 9.8  EPSS 8.6%  Heap-based buffer overflow in the create_url_list function in gena/gena_device.c in Portable UPnP SDK (aka lib
+CVE-2021-29462  CVSS 7.6  EPSS 0.6%  The Portable SDK for UPnP Devices is an SDK for development of UPnP device and control point applications. The
+CVE-2020-13848  CVSS 7.5  EPSS 3.6%  Portable UPnP SDK (aka libupnp) 1.12.1 and earlier allows remote attackers to cause a denial of service (crash
+CVE-2021-28302  CVSS 7.5  EPSS 1.2%  A stack overflow in pupnp before version 1.14.5 can cause the denial of service through the Parser_parseDocume
+CVE-2026-57486  CVSS 7.5  EPSS 0.4%  pupnp is an SDK for development of UPnP device and control point applications. Prior to 2.0.2, ixmlNode_compar
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Dropbear SSH 2012.55: 15 known vulnerabilities</h3>
+<p class="meta"><code>03-squashfs/usr/bin/dropbearmulti</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2023-48795  CVSS 5.9  EPSS 94.2%  The SSH transport protocol with certain OpenSSH extensions, found in OpenSSH before 9.6 and other products, al
+CVE-2016-3116  CVSS 6.4  EPSS 19.8%  CRLF injection vulnerability in Dropbear SSH before 2016.72 allows remote authenticated users to bypass intend
+CVE-2016-7406  CVSS 9.8  EPSS 10.5%  Format string vulnerability in Dropbear SSH before 2016.74 allows remote attackers to execute arbitrary code v
+CVE-2016-7407  CVSS 9.8  EPSS 6.0%  The dropbearconvert command in Dropbear SSH before 2016.74 allows attackers to execute arbitrary code via a cr
+CVE-2016-7408  CVSS 8.8  EPSS 4.3%  The dbclient in Dropbear SSH before 2016.74 allows remote attackers to execute arbitrary code via a crafted (1
+CVE-2017-9078  CVSS 8.8  EPSS 5.5%  The server in Dropbear before 2017.75 might allow post-authentication root remote code execution because of a 
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;PPP daemon 2.4.5: 5 known vulnerabilities</h3>
+<p class="meta"><code>03-squashfs/usr/sbin/pppd</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2020-8597  CVSS 9.8  EPSS 19.9%  eap.c in pppd in ppp 2.4.2 through 2.4.8 has an rhostname buffer overflow in the eap_request and eap_response 
+CVE-2018-11574  CVSS 9.8  EPSS 1.9%  Improper input validation together with an integer overflow in the EAP-TLS protocol implementation in PPPD may
+CVE-2014-3158  CVSS 7.5  EPSS 3.5%  Integer overflow in the getword function in options.c in pppd in Paul&#39;s PPP Package (ppp) before 2.4.7 allows 
+CVE-2015-3310  CVSS 4.3  EPSS 5.4%  Buffer overflow in the rc_mksid function in plugins/radius/util.c in Paul&#39;s PPP Package (ppp) 2.4.6 and earlie
+CVE-2022-4603  CVSS 4.3  EPSS 1.1%  A vulnerability classified as problematic has been found in ppp. Affected is the function dumpppp of the file </pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;cos: shell commands built from variable data in 3 functions</h3>
+<p class="meta"><code>03-squashfs/usr/bin/cos</code> · CWE-78 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>FUN_00401c30, 00401e08: system(): the command is a variable
+FUN_0040c244, 0040c2c4: system(): the command is a stack buffer
+FUN_0040c244, 0040c31c: system(): the command is a stack buffer
+FUN_0040c244, 0040c370: system(): the command is a stack buffer
+FUN_00409b5c, 0040a214: system(): the command is a stack buffer
+FUN_00409b5c, 0040a318: system(): the command is a stack buffer</pre><p>Ghidra shows a call whose argument is not a constant. Whether an attacker controls it needs a manual check. FUN_00401c30 also reads input with fgets, sscanf, so look at it first.</p><p><b>Fix:</b> Trace the argument back to its source, then validate or bound it.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;36 of 36 network programs lack exploit protections</h3>
+<p class="meta"><code>03-squashfs/usr/bin/cos</code> · CWE-1395 · OWASP I5 · ETSI 5.6 · confidence confirmed</p>
+<pre>03-squashfs/usr/bin/cos: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/httpd: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/tddp: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/upnpd: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/ated_tp: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/xtables-multi: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/sbin/bpalogin: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/sbin/xl2tpd: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/tdpd: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/tmpd: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/wscd: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/ipping: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/cmxdns: missing NX, CANARY, PIE, RELRO
+03-squashfs/usr/bin/traceroute: missing NX, CANARY, PIE, RELRO
+... and 22 more</pre><p>Without NX, stack canaries, PIE and RELRO, a memory bug is much easier to turn into code execution. Share of all programs with protection: NX 0%, CANARY 0%, PIE 19%, FORTIFY 0%, RELRO 6%.</p><p><b>Fix:</b> Build with -fstack-protector-strong -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;1 world-writable files</h3>
+<p class="meta"><code>03-squashfs/usr/sbin/bpalogin</code> · CWE-732 · OWASP I9 · ETSI 5.6 · confidence high</p>
+<pre>03-squashfs/usr/sbin/bpalogin</pre><p>Any process can change these files, which helps an attacker to stay on the device.</p><p><b>Fix:</b> Remove write permission for others and mount the root file system read-only.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;ated_tp: unsafe C functions on network data</h3>
+<p class="meta"><code>03-squashfs/usr/bin/ated_tp</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: popen, sscanf, system
+Reasons: 3 unsafe functions; handles network data; missing NX, canary, PIE, RELRO; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;cos: unsafe C functions on network data</h3>
+<p class="meta"><code>03-squashfs/usr/bin/cos</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: sprintf, sscanf, strcat, strcpy, system, util_execSystem
+Reasons: 6 unsafe functions; handles network data; missing NX, canary, PIE, RELRO; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;httpd: unsafe C functions on network data</h3>
+<p class="meta"><code>03-squashfs/usr/bin/httpd</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: fscanf, popen, sprintf, sscanf, strcat, strcpy
+Reasons: 6 unsafe functions; handles network data; missing NX, canary, PIE, RELRO; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;tddp: unsafe C functions on network data</h3>
+<p class="meta"><code>03-squashfs/usr/bin/tddp</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: execve, fscanf, sprintf, sscanf, strcat, strcpy, system, vsprintf
+Reasons: 8 unsafe functions; handles network data; missing NX, canary, PIE, RELRO; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;upnpd: unsafe C functions on network data</h3>
+<p class="meta"><code>03-squashfs/usr/bin/upnpd</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: fscanf, sprintf, strcpy, system
+Reasons: 4 unsafe functions; handles network data; missing NX, canary, PIE, RELRO; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Stored password &#39;91258045&#39;</h3>
+<p class="meta"><code>04-config/device-config.xml:213</code> · CWE-1392 · OWASP I1 · ETSI 5.1 · confidence medium</p>
+<pre>04-config/device-config.xml:213  &lt;DevicePassword val=91258045 /&gt;
+04-config/device-config.xml:354  &lt;DevicePassword val=91258045 /&gt;
+04-config/device-config.xml:345  &lt;X_TP_PreSharedKey val=91258045 /&gt;
+04-config/device-config.xml:1144  &lt;X_TP_PreSharedKey val=91258045 /&gt;</pre><p>A default password that is the same on every device is the most common way IoT devices are taken over. This comes from the saved settings of a used device, so it may be a personal password.</p><p><b>Fix:</b> Generate a unique default per device, or force the user to choose a password during setup.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;cos: variable data copied into stack buffers in 10 functions</h3>
+<p class="meta"><code>03-squashfs/usr/bin/cos</code> · CWE-78 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>FUN_004094b0, 00409678: sprintf(): unbounded %s in &#39;/proc/%s/cmdline&#39; into a stack buffer
+FUN_004094b0, 00409910: strcpy(): unbounded copy from a stack buffer
+FUN_00401a70, 00401b50: sscanf(): unbounded %s in &#39;%s
+&#39; into a stack buffer
+FUN_00406ca8, 00406eb4: strcpy(): unbounded copy from a variable into a stack buffer
+FUN_00406ca8, 0040702c: strcat(): unbounded copy from a variable into a stack buffer
+FUN_00406ca8, 00407168: strcpy(): unbounded copy from a variable into a stack buffer
+FUN_0040c244, 0040c2ac: sprintf(): unbounded %s in &#39;umount %s%s&#39; into a stack buffer
+FUN_0040c244, 0040c2c4: system(): the command is a stack buffer
+FUN_0040c244, 0040c304: sprintf(): unbounded %s in &#39;rm -rf %s%s&#39; into a stack buffer
+FUN_004078b8, 00407cd8: sprintf(): unbounded %s in &#39;%s,%s&#39; into a stack buffer
+FUN_004078b8, 0040818c: sprintf(): unbounded %s in &#39;%s,%s&#39; into a stack buffer
+FUN_004078b8, 004083e0: sprintf(): unbounded %s in &#39;%s,%s&#39; into a stack buffer
+FUN_00409b5c, 0040a214: system(): the command is a stack buffer
+... and 7 more</pre><p>Ghidra shows a call whose argument is not a constant. Whether an attacker controls it needs a manual check. FUN_004094b0 also reads input with fgets, so look at it first.</p><p><b>Fix:</b> Trace the argument back to its source, then validate or bound it.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;UPnP service can be started by the program cos</h3>
+<p class="meta"><code>03-squashfs/usr/bin/cos</code> · CWE-319 · OWASP I2 · ETSI 5.6 · confidence medium</p>
+<pre>upnpd</pre><p>The service has no encryption or authentication and is reachable from the network.</p><p><b>Fix:</b> Disable it by default, or replace it with an encrypted alternative.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Web server httpd has no TLS support</h3>
+<p class="meta"><code>03-squashfs/usr/bin/httpd</code> · CWE-319 · OWASP I7 · ETSI 5.5 · confidence medium</p>
+<pre>Libraries: libcutil.so, libos.so, libcmm.so, libxml.so, libpthread.so.0, librt.so.0, libc.so.0</pre><p>Admin passwords and session cookies cross the network in clear text.</p><p><b>Fix:</b> Serve the admin interface over HTTPS with a per-device certificate.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Stored password &#39;admin&#39;</h3>
+<p class="meta"><code>03-squashfs/web/help/RestoreDefaultCfgHelpRpm.htm:24</code> · CWE-1392 · OWASP I1 · ETSI 5.1 · confidence low</p>
+<pre>03-squashfs/web/help/RestoreDefaultCfgHelpRpm.htm:24  &lt;script language=&#34;javascript&#34; type=&#34;text/javascript&#34;&gt;window.parent.$.transHelp(document.URL);document.getElementById(&#34;defaultUserName&#34;).innerHTML+=&#34; - &lt;B&gt;&#34;+(typeof default_use…</pre><p>A default password that is the same on every device is the most common way IoT devices are taken over.</p><p><b>Fix:</b> Generate a unique default per device, or force the user to choose a password during setup.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Default Wi-Fi key or shared secret &#39;12345678&#39;</h3>
+<p class="meta"><code>03-squashfs/web/main/qsWl.htm:48</code> · CWE-312 · OWASP I1 · ETSI 5.4 · confidence low</p>
+<pre>03-squashfs/web/main/qsWl.htm:48  &lt;script language=&#34;javascript&#34; type=&#34;text/javascript&#34;&gt;(function(){$.loadHelpFrame(&#34;WzdWlanHelpRpm.htm&#34;);if(!$.mainParam){return $.loadMain(&#34;qsStart.htm&#34;)}if(INCLUDE_LAN_WLAN_DUALBAND){$.addClass($…
+03-squashfs/web/main/qsWl5G.htm:43  &lt;script language=&#34;javascript&#34; type=&#34;text/javascript&#34;&gt;var wlanObj;(function(){$.loadHelpFrame(&#34;WzdWlanHelpRpm.htm&#34;);if(!$.mainParam){return $.loadMain(&#34;qsStart.htm&#34;)}if(!$.qm[$.curPage].__v){var…
+03-squashfs/web/main/qsWlAP.htm:71  &lt;script language=&#34;javascript&#34; type=&#34;text/javascript&#34;&gt;(function(){if(INCLUDE_MULTIMODE_ROUTER){$.loadHelpFrame(&#34;WzdWlanHelpRpm.htm&#34;)}else{$.loadHelpFrame(&#34;WzdWlanHelpRpm_AP.htm&#34;)}if(!$.mainParam…
+03-squashfs/web/main/qsWlClient.htm:93  &lt;script language=&#34;javascript&#34; type=&#34;text/javascript&#34;&gt;var wlanObj,wdsObj;(function(){$.loadHelpFrame(&#34;QsWlClientHelpRpm.htm&#34;);if(!$.mainParam){return $.loadMain(&#34;qsStart.htm&#34;)}if(!$.qm[$.cur…
+03-squashfs/web/main/qsWlHotspot.htm:120  &lt;script language=&#34;javascript&#34; type=&#34;text/javascript&#34;&gt;var wlanObj,wdsObj,lanIPv4Cfg,dhcpCfg,multimodeCfg;(function(){$.loadHelpFrame(&#34;QsWlClientHelpRpm.htm&#34;);if(!$.mainParam){return $.load…</pre><p>Default Wi-Fi keys and shared secrets are public knowledge once the firmware is unpacked. Found 5 times in 5 files.</p><p><b>Fix:</b> Leave the secret empty and make the feature unusable until the owner sets one.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;18 published vulnerabilities for TL-WR840N</h3>
+<p class="meta">CWE-1395 · OWASP I5 · ETSI 5.3 · confidence low</p>
+<pre>CVE-2018-11714 (CVSS 9.8) An issue was discovered on TP-Link TL-WR840N v5 00000005 0.9.1 3.16 v0001.0 Build 170608 Rel.58696n and TL-WR841N v13 00000013 0.9.1 4.16 v0001.0 Build 170622 R
+CVE-2020-36178 (CVSS 9.8) oal_ipt_addBridgeIsolationRules on TP-Link TL-WR840N 6_EU_0.9.1_4.16 devices allows OS command injection because a raw string entered from the web interface (an
+CVE-2021-41653 (CVSS 9.8) The PING function on the TP-Link TL-WR840N EU v5 router with firmware through TL-WR840N(EU)_V5_171211 is vulnerable to remote code execution via a crafted paylo
+CVE-2022-25060 (CVSS 9.8) TP-LINK TL-WR840N(ES)_V6.20_180709 was discovered to contain a command injection vulnerability via the component oal_startPing.
+CVE-2022-25061 (CVSS 9.8) TP-LINK TL-WR840N(ES)_V6.20_180709 was discovered to contain a command injection vulnerability via the component oal_setIp6DefaultRoute.
+CVE-2022-25064 (CVSS 9.8) TP-LINK TL-WR840N(ES)_V6.20_180709 was discovered to contain a remote code execution (RCE) vulnerability via the function oal_wan6_setIpAddr.
+CVE-2019-15060 (CVSS 8.8) The traceroute function on the TP-Link TL-WR840N v4 router with firmware through 0.9.1 3.16 is vulnerable to remote code execution via a crafted payload in an I
+CVE-2018-15840 (CVSS 7.5) TP-Link TL-WR840N devices allow remote attackers to cause a denial of service (networking outage) via fragmented packets, as demonstrated by an &#34;nmap -f&#34; comman
+CVE-2022-25062 (CVSS 7.5) TP-LINK TL-WR840N(ES)_V6.20_180709 was discovered to contain an integer overflow via the function dm_checkString. This vulnerability allows attackers to cause a
+CVE-2022-26639 (CVSS 7.2) TP-LINK TL-WR840N(ES)_V6.20 was discovered to contain a buffer overflow via the DNSServers parameter.
+CVE-2022-26640 (CVSS 7.2) TP-LINK TL-WR840N(ES)_V6.20 was discovered to contain a buffer overflow via the minAddress parameter.
+CVE-2022-26641 (CVSS 7.2) TP-LINK TL-WR840N(ES)_V6.20 was discovered to contain a buffer overflow via the httpRemotePort parameter.</pre><p>Public advisories exist for this model. Check which versions each one affects. Matched by model name. The affected versions must be checked by hand.</p><p><b>Fix:</b> Install the newest vendor firmware, or replace the device if it is no longer supported.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;Default Wi-Fi key or shared secret &#39;@@123456789&#39;</h3>
+<p class="meta"><code>04-config/device-config.xml:204</code> · CWE-312 · OWASP I1 · ETSI 5.4 · confidence medium</p>
+<pre>04-config/device-config.xml:204  &lt;X_TP_PreSharedKey val=@@123456789 /&gt;</pre><p>Default Wi-Fi keys and shared secrets are public knowledge once the firmware is unpacked. This comes from the saved settings of a used device, so it may be a personal password.</p><p><b>Fix:</b> Leave the secret empty and make the feature unusable until the owner sets one.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;48 remote addresses without encryption</h3>
+<p class="meta"><code>03-squashfs/web/help/ManageControlHelpRpm.htm</code> · CWE-200 · OWASP I6 · ETSI 5.5 · confidence medium</p>
+<pre>http://202.96.12.8:8080
+http://ask.oray.com/help
+http://dyn.com
+http://dyn.com/dns
+http://snowman.net/projects/ipt_recent/
+http://tplinkap.net
+http://tplinkap.net/
+http://tplinkwifi.net
+http://tplinkwifi.net/
+http://ww2.tplinklogin.net
+http://www.comexe.cn
+http://www.iana.org/assignments/port-numbers
+http://www.noip.com
+http://www.oray.com
+... and 26 more</pre><p>Useful to learn which servers the device contacts.</p><p><b>Fix:</b> Document every remote endpoint and use HTTPS for all of them.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;1 development or backup files</h3>
+<p class="meta"><code>03-squashfs/etc/passwd.bak</code> · CWE-489 · OWASP I9 · ETSI 5.6 · confidence medium</p>
+<pre>03-squashfs/etc/passwd.bak</pre><p>Backups, debug tools and source control data give attackers information and tools.</p><p><b>Fix:</b> Strip development files in the release build.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;Uses DES encryption (weak)</h3>
+<p class="meta"><code>03-squashfs/usr/bin/tddp</code> · CWE-506 · OWASP I9 · ETSI 5.6 · confidence medium</p>
+<pre>0xf9b: &#39;des_min_do&#39;</pre><p>The file matches a pattern seen in backdoors, malware or debug builds.</p><p><b>Fix:</b> Review the file by hand.</p></div>
+<h2>Components (SBOM)</h2><table><tr><th>Component</th><th>Version</th><th class="num">Known CVEs</th><th class="num">Highest CVSS</th><th>Status</th><th>Found in</th></tr>
+<tr><td>BusyBox</td><td>1.19.2</td><td class="num">23</td><td class="num">9.8</td><td>Outdated</td><td class="mute">03-squashfs/bin/busybox</td></tr><tr><td>Dropbear SSH</td><td>2012.55</td><td class="num">15</td><td class="num">9.8</td><td>Outdated</td><td class="mute">03-squashfs/usr/bin/dropbearmulti</td></tr><tr><td>Linux kernel</td><td>2.6.36</td><td class="num">3980</td><td class="num">10.0</td><td>Outdated</td><td class="mute">01-kernel/kernel.bin</td></tr><tr><td>Portable UPnP SDK</td><td>1.3.1</td><td class="num">18</td><td class="num">10.0</td><td>Outdated</td><td class="mute">03-squashfs/usr/bin/wscd</td></tr><tr><td>Portable UPnP SDK</td><td>1.6.19</td><td class="num">10</td><td class="num">9.8</td><td>Outdated</td><td class="mute">03-squashfs/lib/libupnp.so</td></tr><tr><td>PPP daemon</td><td>2.4.5</td><td class="num">5</td><td class="num">9.8</td><td>Outdated</td><td class="mute">03-squashfs/usr/sbin/pppd</td></tr><tr><td>U-Boot</td><td>1.1.3</td><td class="num">37</td><td class="num">9.8</td><td>Outdated</td><td class="mute">(raw image)</td></tr></table>
+<h2>Decompiled code (Ghidra)</h2><p><code>03-squashfs/usr/bin/cos</code>: 425 functions, 33 dangerous calls with variable data.</p>
+<h3>FUN_00401a70</h3><pre>00401b50: sscanf(): unbounded %s in &#39;%s
+&#39; into a stack buffer
+</pre><h3>FUN_00401c30</h3><pre>00401e08: system(): the command is a variable
+</pre><h3>FUN_004078b8</h3><pre>00407cd8: sprintf(): unbounded %s in &#39;%s,%s&#39; into a stack buffer
+0040818c: sprintf(): unbounded %s in &#39;%s,%s&#39; into a stack buffer
+004083e0: sprintf(): unbounded %s in &#39;%s,%s&#39; into a stack buffer
+00408830: sprintf(): unbounded %s in &#39;%s,%s&#39; into a stack buffer
+</pre><h2>How this was made</h2><table><tr><th>Step</th><th>Result</th><th class="num">Seconds</th></tr><tr><td>Identify</td><td>4.0 MB, mean entropy 7.65</td><td class="num">2.0</td></tr><tr><td>Unpack</td><td>480 files in 3 parts, 14.2 MB</td><td class="num">5.1</td></tr><tr><td>Inventory</td><td>480 entries, 81 binaries, MIPS 32-bit little endian</td><td class="num">1.3</td></tr><tr><td>Credentials</td><td>3 accounts, 1 open or cracked, 9 stored secrets</td><td class="num">3.9</td></tr><tr><td>Keys</td><td>0 private keys, 0 certificates</td><td class="num">3.8</td></tr><tr><td>Services</td><td>4 services, 0 started by scripts</td><td class="num">1.1</td></tr><tr><td>Web code</td><td>4 files read, 0 system calls in web code</td><td class="num">3.8</td></tr><tr><td>Patterns</td><td>2 YARA matches, 52 addresses</td><td class="num">7.6</td></tr><tr><td>Components</td><td>7 components, 7 outdated</td><td class="num">3.3</td></tr><tr><td>Binaries</td><td>47 programs, 36 handle network data</td><td class="num">1.2</td></tr><tr><td>Vulnerabilities</td><td>4088 known vulnerabilities in 7 components</td><td class="num">1.8</td></tr><tr><td>Ghidra</td><td>cos: 33 calls to review</td><td class="num">34.1</td></tr></table>
+<p class="mute">SHA-256 256c7c8e274bb30278354e415db69bb9d000a2a123b1be5d4999aa4e60268ad6. The analysis is static: nothing in the image was run. Vulnerabilities are matched by version number, so a vendor fix without a new version number is not visible. Results marked with low or medium confidence need a manual check.</p>
+</body></html>

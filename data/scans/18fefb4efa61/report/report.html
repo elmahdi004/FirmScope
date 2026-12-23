@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Firmware security report: Anyka IP camera</title>
+<style>
+@page{size:A4;margin:16mm 14mm;@bottom-left{content:"FirmScope 1.0.0";font:8pt sans-serif;color:#666}@bottom-right{content:counter(page) " / " counter(pages);font:8pt sans-serif;color:#666}}
+:root{--ink:#191919;--mute:#666;--line:#e2e2e2;--critical:#dc3c3d;--high:#c2571f;--medium:#8a6100;--low:#1b64be;--info:#666}
+*{box-sizing:border-box}body{font:10pt/1.5 system-ui,"Segoe UI",sans-serif;color:var(--ink);margin:0 auto;max-width:900px;padding:24px}
+@media print{body{padding:0;max-width:none}}h1{font-size:21pt;line-height:1.2;margin:0 0 4px}h2{font-size:14pt;margin:28px 0 8px;break-after:avoid}h3{font-size:11pt;margin:0;break-after:avoid}
+p{margin:4px 0}.mute{color:var(--mute)}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:600;color:var(--mute);font-size:9pt}.keep{white-space:nowrap;overflow-wrap:normal}.num{text-align:right;font-variant-numeric:tabular-nums}
+pre{background:#f6f6f6;border-radius:6px;padding:8px 10px;font:8.5pt/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.top{display:flex;gap:28px;align-items:flex-end;margin:18px 0;flex-wrap:wrap}.score{font-size:38pt;font-weight:650;line-height:1}
+.sev{font-weight:650}.critical{color:var(--critical)}.high{color:var(--high)}.medium{color:var(--medium)}.low{color:var(--low)}.info{color:var(--info)}
+.f{border-top:1px solid var(--line);padding:12px 0;break-inside:avoid-page}.meta{font-size:9pt;color:var(--mute)}code{font-family:ui-monospace,Consolas,monospace;font-size:9pt}
+</style></head><body>
+<h1>Anyka IP camera</h1>
+<p class="mute">Firmware security report. Scanned 2026-12-22 15:56.</p>
+<div class="top"><div><div class="score">71<span class="mute" style="font-size:16pt"> / 100</span></div>Risk score, grade D</div>
+<div><div><span class="sev critical">0 critical</span></div><div><span class="sev high">8 high</span></div><div><span class="sev medium">10 medium</span></div><div><span class="sev low">5 low</span></div><div><span class="sev info">1 info</span></div></div>
+<div><b>Procurement verdict: Reject</b><br><span class="mute">ARM 32-bit little endian, 743 files, 5 components, 39 known CVEs and 4565 for the Linux kernel, 11 known to be exploited</span></div></div>
+<h2>Procurement checks</h2><p class="mute">The section numbers refer to ETSI EN 303 645, the European baseline for consumer IoT security.</p><table><tr><th style="width:34%">Check</th><th class="keep">ETSI</th><th class="keep">Result</th><th>Reasons</th></tr>
+<tr><td>No default, empty or hard-coded passwords</td><td class="keep">5.1</td><td class="keep sev critical">Failed</td><td class="mute">Hard-coded MD5-crypt hash for &#39;root&#39; (03-squashfs/etc/shadow); Stored password &#39;admin&#39; (03-squashfs/etc/bak/reset/user.ini); Stored password &#39;8888&#39; (05-jffs2/DDNSClient.ini)</td></tr><tr><td>No private keys shared between devices</td><td class="keep">5.4</td><td class="keep sev critical">Failed</td><td class="mute">15 private keys in libmbedtls.so.1.0.0 (07-squashfs/lib/libmbedtls.so.1.0.0)</td></tr><tr><td>No telnet or other unprotected remote access</td><td class="keep">5.6</td><td class="keep sev critical">Failed</td><td class="mute">Telnet server can be started by the program recorder (07-squashfs/apps/recorder)</td></tr><tr><td>No command injection in the web interface</td><td class="keep">5.13</td><td class="keep sev low">Passed</td><td class="mute"></td></tr><tr><td>No vulnerability known to be exploited (CISA KEV)</td><td class="keep">5.3</td><td class="keep sev critical">Failed</td><td class="mute">CVE-2021-0920; CVE-2022-0492; CVE-2022-2586</td></tr><tr><td>All components up to date</td><td class="keep">5.3</td><td class="keep sev medium">Condition</td><td class="mute">BusyBox 1.30.1; Linux kernel 4.4.282; U-Boot 2019.10</td></tr><tr><td>Admin interface protected by TLS</td><td class="keep">5.5</td><td class="keep sev low">Passed</td><td class="mute"></td></tr><tr><td>No open serial shell</td><td class="keep">5.6</td><td class="keep sev low">Passed</td><td class="mute"></td></tr><tr><td>Network programs built with protections</td><td class="keep">5.6</td><td class="keep sev medium">Condition</td><td class="mute">11 of 11 network programs lack exploit protections (07-squashfs/apps/recorder)</td></tr></table>
+<h2>Findings</h2>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Hard-coded MD5-crypt hash for &#39;root&#39;</h3>
+<p class="meta"><code>03-squashfs/etc/shadow:1</code> · CWE-798 · OWASP I1 · ETSI 5.1 · confidence confirmed</p>
+<pre>root:$1$abc123lk$QG3JmuRFzSVpv99ers92a/:0:0:99999:7:::</pre><p>Every device shares this hash, so cracking it once gives access to all of them.</p><p><b>Fix:</b> Do not ship account hashes in the image. Provision a unique password per device.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Stored password &#39;admin&#39;</h3>
+<p class="meta"><code>03-squashfs/etc/bak/reset/user.ini:11</code> · CWE-1392 · OWASP I1 · ETSI 5.1 · confidence high</p>
+<pre>03-squashfs/etc/bak/reset/user.ini:11  passwd=admin</pre><p>A default password that is the same on every device is the most common way IoT devices are taken over.</p><p><b>Fix:</b> Generate a unique default per device, or force the user to choose a password during setup.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;4 of 5 components are outdated</h3>
+<p class="meta"><code>03-squashfs/bin/busybox</code> · CWE-1104 · OWASP I5 · ETSI 5.3 · confidence high</p>
+<pre>BusyBox 1.30.1  (03-squashfs/bin/busybox)
+Linux kernel 4.4.282  (02-kernel/kernel.bin)
+U-Boot 2019.10  ((raw image))
+uClibc-ng 1.0.28  (03-squashfs/lib/ld-uClibc-1.0.28.so)</pre><p>These versions are older than the oldest release that a new product should ship, so fixes are missing.</p><p><b>Fix:</b> Move to a supported release and plan regular updates.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;U-Boot 2019.10: 17 known vulnerabilities</h3>
+<p class="meta"><code>(raw image)</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2020-8432  CVSS 9.8  EPSS 3.1%  In Das U-Boot through 2020.01, a double free has been found in the cmd/gpt.c do_rename_gpt_parts() function. D
+CVE-2022-30767  CVSS 9.8  EPSS 2.7%  nfs_lookup_reply in net/nfs.c in Das U-Boot through 2022.04 (and through 2022.07-rc2) has an unbounded memcpy 
+CVE-2022-34835  CVSS 9.8  EPSS 2.3%  In Das U-Boot through 2022.07-rc5, an integer signedness error and resultant stack-based buffer overflow in th
+CVE-2026-46728  CVSS 8.2  EPSS 0.2%  Das U-Boot before 2026.04 allows FIT (Flat Image Tree) signature verification bypass because hashed-nodes is o
+CVE-2026-29009  CVSS 8.2  EPSS 0.5%  U-Boot before 2026.07-rc2 contains a buffer overflow vulnerability in nfs_readlink_reply() (net/nfs-common.c) 
+CVE-2024-42040  CVSS 8.1  EPSS 0.6%  Buffer Overflow vulnerability in the net/bootp.c in DENEX U-Boot from its initial commit in 2002 (3861aa5) up 
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Linux kernel 4.4.282: 4565 known vulnerabilities</h3>
+<p class="meta"><code>02-kernel/kernel.bin</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2022-0492  CVSS 7.8  EPSS 0.0%  KEV  A vulnerability was found in the Linux kernel’s cgroup_release_agent_write in the kernel/cgroup/cgroup-v1.c fu
+CVE-2024-1086  CVSS 7.8  EPSS 0.0%  KEV  A use-after-free vulnerability in the Linux kernel&#39;s netfilter: nf_tables component can be exploited to achiev
+CVE-2024-53104  CVSS 7.8  EPSS 0.0%  KEV  In the Linux kernel, the following vulnerability has been resolved:
+
+media: uvcvideo: Skip parsing frames of t
+CVE-2024-53197  CVSS 7.8  EPSS 0.0%  KEV  In the Linux kernel, the following vulnerability has been resolved:
+... and 18 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature. Most kernel entries concern drivers or features that this device may not have. Known to be exploited: CVE-2022-0492, CVE-2024-1086, CVE-2024-53104, CVE-2024-53197, CVE-2025-38352.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;BusyBox 1.30.1: 16 known vulnerabilities</h3>
+<p class="meta"><code>03-squashfs/bin/busybox</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2022-48174  CVSS 9.8  EPSS 3.2%  There is a stack overflow vulnerability in ash.c:6030 in busybox before 1.35. In the environment of Internet o
+CVE-2022-28391  CVSS 8.8  EPSS 3.5%  BusyBox through 1.35.0 allows remote attackers to execute arbitrary code if netstat is used to print a DNS PTR
+CVE-2018-1000500  CVSS 8.1  EPSS 2.5%  Busybox contains a Missing SSL certificate validation vulnerability in The &#34;busybox wget&#34; applet that can resu
+CVE-2023-39810  CVSS 7.8  EPSS 0.8%  An issue in the CPIO command of Busybox v1.33.2 allows attackers to execute a directory traversal.
+CVE-2021-42378  CVSS 7.2  EPSS 2.8%  A use-after-free in Busybox&#39;s awk applet leads to denial of service and possibly code execution when processin
+CVE-2021-42379  CVSS 7.2  EPSS 2.9%  A use-after-free in Busybox&#39;s awk applet leads to denial of service and possibly code execution when processin
+... and 4 more</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;uClibc-ng 1.0.28: 3 known vulnerabilities</h3>
+<p class="meta"><code>03-squashfs/lib/ld-uClibc-1.0.28.so</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2022-30295  CVSS 6.5  EPSS 11.2%  uClibc-ng through 1.0.40 and uClibc through 0.9.33.2 use predictable DNS transaction IDs that may lead to DNS 
+CVE-2021-43523  CVSS 9.6  EPSS 3.1%  In uClibc and uClibc-ng before 1.0.39, incorrect handling of special characters in domain names returned by DN
+CVE-2021-27419  CVSS 7.3  EPSS 1.7%  uClibc-ng versions prior to 1.0.37 are vulnerable to integer wrap-around in functions malloc-simple. This impr</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev high">High</span> &nbsp;Telnet server can be started by the program recorder</h3>
+<p class="meta"><code>07-squashfs/apps/recorder</code> · CWE-319 · OWASP I2 · ETSI 5.6 · confidence medium</p>
+<pre>telnetd &amp;</pre><p>Telnet sends passwords in clear text and is the main target of IoT botnets such as Mirai.</p><p><b>Fix:</b> Remove telnetd from the image. Use SSH with keys, disabled by default.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;11 of 11 network programs lack exploit protections</h3>
+<p class="meta"><code>07-squashfs/apps/recorder</code> · CWE-1395 · OWASP I5 · ETSI 5.6 · confidence confirmed</p>
+<pre>07-squashfs/apps/recorder: missing CANARY, PIE
+07-squashfs/apps/system_call_server: missing CANARY, PIE
+07-squashfs/apps/mv_watchdog: missing CANARY, PIE
+03-squashfs/bin/busybox: missing CANARY, PIE
+07-squashfs/apps/log_upload: missing CANARY, PIE
+07-squashfs/apps/log_record: missing CANARY, PIE
+06-squashfs/sbin/hostapd: missing CANARY, PIE
+06-squashfs/sbin/iwconfig: missing CANARY, PIE
+06-squashfs/sbin/wpa_supplicant: missing CANARY, PIE
+06-squashfs/sbin/hostapd_cli: missing CANARY, PIE
+06-squashfs/sbin/wpa_cli: missing CANARY, PIE</pre><p>Without NX, stack canaries, PIE and RELRO, a memory bug is much easier to turn into code execution. Share of all programs with protection: NX 96%, CANARY 0%, PIE 4%, FORTIFY 0%, RELRO 100%.</p><p><b>Fix:</b> Build with -fstack-protector-strong -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Default Wi-Fi key or shared secret &#39;12345678&#39;</h3>
+<p class="meta"><code>03-squashfs/etc/bak/reset/hostapd.conf:8</code> · CWE-312 · OWASP I1 · ETSI 5.4 · confidence high</p>
+<pre>03-squashfs/etc/bak/reset/hostapd.conf:8  wpa_passphrase=12345678
+05-jffs2/wificonf/hostapd.conf:10  wpa_passphrase=12345678
+05-jffs2/wificonf/hostapd_atbm.conf:14  wpa_passphrase=12345678</pre><p>Default Wi-Fi keys and shared secrets are public knowledge once the firmware is unpacked. Found 3 times in 3 files.</p><p><b>Fix:</b> Leave the secret empty and make the feature unusable until the owner sets one.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;mv_watchdog: unsafe C functions on network data</h3>
+<p class="meta"><code>07-squashfs/apps/mv_watchdog</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: system
+Reasons: 1 unsafe functions; handles network data; missing canary, PIE; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;recorder: unsafe C functions on network data</h3>
+<p class="meta"><code>07-squashfs/apps/recorder</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: fscanf, popen, sprintf, sscanf, strcat, strcpy, system
+Reasons: 7 unsafe functions; handles network data; missing canary, PIE; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;system_call_server: unsafe C functions on network data</h3>
+<p class="meta"><code>07-squashfs/apps/system_call_server</code> · CWE-676 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>Imports: execl, popen, sscanf, strcpy, system, vsprintf
+Reasons: 6 unsafe functions; handles network data; missing canary, PIE; network input and shell commands in one program</pre><p>strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection.</p><p><b>Fix:</b> Replace them with bounded functions and use execve with an argument list instead of system.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Stored password &#39;8888&#39;</h3>
+<p class="meta"><code>05-jffs2/DDNSClient.ini:7</code> · CWE-1392 · OWASP I1 · ETSI 5.1 · confidence medium</p>
+<pre>05-jffs2/DDNSClient.ini:7  Pwd=8888</pre><p>A default password that is the same on every device is the most common way IoT devices are taken over.</p><p><b>Fix:</b> Generate a unique default per device, or force the user to choose a password during setup.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Stored password &#39;NDExY2YwYzZlNDc0MWNmMA==&#39;</h3>
+<p class="meta"><code>05-jffs2/mvconf/user_info.ini:3</code> · CWE-1392 · OWASP I1 · ETSI 5.1 · confidence medium</p>
+<pre>05-jffs2/mvconf/user_info.ini:3  Password=NDExY2YwYzZlNDc0MWNmMA==</pre><p>A default password that is the same on every device is the most common way IoT devices are taken over.</p><p><b>Fix:</b> Generate a unique default per device, or force the user to choose a password during setup.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;hostapd 2.10: 3 known vulnerabilities</h3>
+<p class="meta"><code>06-squashfs/sbin/hostapd</code> · CWE-1395 · OWASP I5 · ETSI 5.3 · confidence medium</p>
+<pre>CVE-2022-37660  CVSS 6.5  EPSS 0.4%  In hostapd 2.10 and earlier, the PKEX code remains active even after a successful PKEX association. An attacke
+CVE-2026-58374  CVSS 6.5  EPSS 0.4%  In hostapd before 2.12, a missing bounds check in AP-mode Wi-Fi 7 (IEEE 802.11be) Multi-Link Operation (MLO) a
+CVE-2025-24912  CVSS 3.7  EPSS 0.8%  hostapd fails to process crafted RADIUS packets properly. When hostapd authenticates wi-fi devices with RADIUS</pre><p>Public vulnerabilities, often with public exploits, exist for this version. Matched by version number. The vendor may have backported fixes or left out the affected feature.</p><p><b>Fix:</b> Update to a maintained version, and track components with an SBOM.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;recorder: variable data copied into stack buffers in 4 functions</h3>
+<p class="meta"><code>07-squashfs/apps/recorder</code> · CWE-78 · OWASP I3 · ETSI 5.13 · confidence medium</p>
+<pre>FUN_00020088, 00020758: strcpy(): unbounded copy from a parameter into a stack buffer
+FUN_00020088, 00020834: strcpy(): unbounded copy from a parameter into a stack buffer
+FUN_00020b04, 00020b9c: strcpy(): unbounded copy from a parameter into a stack buffer
+FUN_00020b04, 00020ba8: strcpy(): unbounded copy from a parameter into a stack buffer
+FUN_00020b04, 00020c8c: strcpy(): unbounded copy from a parameter into a stack buffer
+FUN_00020d78, 00020e58: strcpy(): unbounded copy from a parameter into a stack buffer
+FUN_00020d78, 00020fc0: strcpy(): unbounded copy from a parameter into a stack buffer
+FUN_00020d78, 00020fcc: strcpy(): unbounded copy from a parameter into a stack buffer
+FUN_000211e0, 00021278: strcpy(): unbounded copy from a parameter into a stack buffer
+FUN_000211e0, 00021284: strcpy(): unbounded copy from a parameter into a stack buffer
+FUN_000211e0, 0002136c: strcpy(): unbounded copy from a parameter into a stack buffer</pre><p>Ghidra shows a call whose argument is not a constant. Whether an attacker controls it needs a manual check. FUN_00020088 also reads input with recv, so look at it first.</p><p><b>Fix:</b> Trace the argument back to its source, then validate or bound it.</p></div>
+<div class="f"><h3><span class="sev medium">Medium</span> &nbsp;Program contains a command that starts a telnet server</h3>
+<p class="meta"><code>07-squashfs/apps/recorder</code> · CWE-506 · OWASP I9 · ETSI 5.6 · confidence medium</p>
+<pre>0xe38a0: &#39;telnetd &amp;&#39;</pre><p>The file matches a pattern seen in backdoors, malware or debug builds.</p><p><b>Fix:</b> Review the file by hand.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;FTP server present (ftpd)</h3>
+<p class="meta"><code>03-squashfs/bin/ftpd</code> · CWE-1188 · OWASP I2 · ETSI 5.6 · confidence high</p>
+<p>The program is in the image. No start command was found, but another component may launch it.</p><p><b>Fix:</b> Remove programs that the product does not need.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;Generic TCP server present (tcpsvd)</h3>
+<p class="meta"><code>03-squashfs/bin/tcpsvd</code> · CWE-1188 · OWASP I2 · ETSI 5.6 · confidence high</p>
+<p>The program is in the image. No start command was found, but another component may launch it.</p><p><b>Fix:</b> Remove programs that the product does not need.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;TFTP server present (tftpd)</h3>
+<p class="meta"><code>03-squashfs/bin/tftpd</code> · CWE-1188 · OWASP I2 · ETSI 5.6 · confidence high</p>
+<p>The program is in the image. No start command was found, but another component may launch it.</p><p><b>Fix:</b> Remove programs that the product does not need.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;48 remote addresses without encryption</h3>
+<p class="meta"><code>07-squashfs/apps/recorder</code> · CWE-200 · OWASP I6 · ETSI 5.5 · confidence medium</p>
+<pre>http://120.24.173.70/device/set-ver
+http://alivetype.av380.net/v1/ipc/alivetype?timestamp=%lld&amp;signature=%s
+http://docs.oasis-open.org/wsn/b-2
+http://docs.oasis-open.org/wsn/bw-2
+http://docs.oasis-open.org/wsn/bw-2/NotificationConsumer/Notify
+http://docs.oasis-open.org/wsn/bw-2/NotificationProducer/SubscribeResponse
+http://docs.oasis-open.org/wsn/bw-2/SubscriptionManager/RenewResponse
+http://docs.oasis-open.org/wsn/bw-2/SubscriptionManager/UnsubscribeResponse
+http://docs.oasis-open.org/wsn/t-1
+http://docs.oasis-open.org/wsn/t-1/TopicExpression/Concrete
+http://docs.oasis-open.org/wsnt/t-1/TopicExpression/ConcreteSet
+http://docs.oasis-open.org/wsrf/bf-2
+http://docs.oasis-open.org/wsrf/r-2
+http://docs.oasis-open.org/wsrf/rw-2
+... and 26 more</pre><p>Useful to learn which servers the device contacts.</p><p><b>Fix:</b> Document every remote endpoint and use HTTPS for all of them.</p></div>
+<div class="f"><h3><span class="sev low">Low</span> &nbsp;15 private keys in libmbedtls.so.1.0.0</h3>
+<p class="meta"><code>07-squashfs/lib/libmbedtls.so.1.0.0</code> · CWE-321 · OWASP I7 · ETSI 5.4 · confidence low</p>
+<pre>-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEAyHTEzLn5tXnpRdkUYLB9u5Pyax6fM60Nj4o8VmXl3ETZzGaF
+B
+...</pre><p>All devices share the key. An attacker can impersonate a device or decrypt recorded traffic. These look like the public test keys of a TLS library. They only matter if a service really uses them.</p><p><b>Fix:</b> Generate keys on the device at first boot. Revoke certificates that used this key.</p></div>
+<h2>Components (SBOM)</h2><table><tr><th>Component</th><th>Version</th><th class="num">Known CVEs</th><th class="num">Highest CVSS</th><th>Status</th><th>Found in</th></tr>
+<tr><td>BusyBox</td><td>1.30.1</td><td class="num">16</td><td class="num">9.8</td><td>Outdated</td><td class="mute">03-squashfs/bin/busybox</td></tr><tr><td>hostapd</td><td>2.10</td><td class="num">3</td><td class="num">6.5</td><td>Current</td><td class="mute">06-squashfs/sbin/hostapd</td></tr><tr><td>Linux kernel</td><td>4.4.282</td><td class="num">4565</td><td class="num">10.0</td><td>Outdated</td><td class="mute">02-kernel/kernel.bin</td></tr><tr><td>U-Boot</td><td>2019.10</td><td class="num">17</td><td class="num">9.8</td><td>Outdated</td><td class="mute">(raw image)</td></tr><tr><td>uClibc-ng</td><td>1.0.28</td><td class="num">3</td><td class="num">9.6</td><td>Outdated</td><td class="mute">03-squashfs/lib/ld-uClibc-1.0.28.so</td></tr></table>
+<h2>Decompiled code (Ghidra)</h2><p><code>07-squashfs/apps/recorder</code>: 3990 functions, 38 dangerous calls with variable data.</p>
+<h3>FUN_00020088</h3><pre>00020758: strcpy(): unbounded copy from a parameter into a stack buffer
+00020834: strcpy(): unbounded copy from a parameter into a stack buffer
+</pre><h3>FUN_000b433c</h3><pre>000b43ac: strcpy(): unbounded copy from a variable
+</pre><h3>FUN_000bacf4</h3><pre>000bad4c: sscanf(): the format text is not a constant
+</pre><h2>How this was made</h2><table><tr><th>Step</th><th>Result</th><th class="num">Seconds</th></tr><tr><td>Identify</td><td>8.0 MB, mean entropy 7.18</td><td class="num">2.0</td></tr><tr><td>Unpack</td><td>743 files in 7 parts, 20.4 MB</td><td class="num">8.1</td></tr><tr><td>Inventory</td><td>743 entries, 114 binaries, ARM 32-bit little endian</td><td class="num">0.2</td></tr><tr><td>Credentials</td><td>8 accounts, 0 open or cracked, 6 stored secrets</td><td class="num">2.4</td></tr><tr><td>Keys</td><td>15 private keys, 19 certificates</td><td class="num">3.0</td></tr><tr><td>Services</td><td>10 services, 2 started by scripts</td><td class="num">0.5</td></tr><tr><td>Web code</td><td>27 files read, 0 system calls in web code</td><td class="num">0.0</td></tr><tr><td>Patterns</td><td>3 YARA matches, 48 addresses</td><td class="num">4.0</td></tr><tr><td>Components</td><td>5 components, 4 outdated</td><td class="num">3.4</td></tr><tr><td>Binaries</td><td>25 programs, 11 handle network data</td><td class="num">0.3</td></tr><tr><td>Vulnerabilities</td><td>4604 known vulnerabilities in 5 components</td><td class="num">1.1</td></tr><tr><td>Ghidra</td><td>recorder: 38 calls to review</td><td class="num">95.0</td></tr></table>
+<p class="mute">SHA-256 1d771c966bf6a6d9374f0e87162657cdfd43645ac43e5618333062ba24839c8c. The analysis is static: nothing in the image was run. Vulnerabilities are matched by version number, so a vendor fix without a new version number is not visible. Results marked with low or medium confidence need a manual check.</p>
+</body></html>

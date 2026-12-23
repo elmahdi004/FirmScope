@@ -1,0 +1,241 @@
+2026-12-22 15:56:57 INFO  (LoggingInitialization) Using log config file: jar:file:/usr/share/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-22 15:56:57 INFO  (LoggingInitialization) Using log file: /home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/ghidra/config/ghidra/ghidra_12.2_DEV/application.log  
+2026-12-22 15:56:57 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-22 15:56:57 INFO  (Preferences) Loading user preferences: /home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/ghidra/config/ghidra/ghidra_12.2_DEV/preferences  
+2026-12-22 15:56:57 INFO  (ClassSearcher) Searching for classes...  
+2026-12-22 15:56:58 INFO  (ClassSearcher) Class search complete (928 ms)  
+2026-12-22 15:56:58 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-22 15:56:58 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-22 15:56:58 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-22 15:56:59 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 118 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-22 15:56:59 INFO  (DefaultTrustManagerFactory) Loaded 118 trusted CA certificates from the OS trust store.  
+2026-12-22 15:56:59 INFO  (DefaultTrustManagerFactory) Loaded 118 trusted CA certificates from the Java default trust store.  
+2026-12-22 15:56:59 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/ghidra/cache/ghidra/fscache2  
+2026-12-22 15:56:59 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-22 15:56:59 INFO  (AnalyzeHeadless) Headless startup complete (2808 ms)  
+2026-12-22 15:56:59 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-22 15:56:59 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /usr/share/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /home/elmahdi/Desktop/ex-project/firmscope/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /usr/share/ghidra/Ghidra/Processors/PIC/ghidra_scripts  
+2026-12-22 15:56:59 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-22 15:56:59 INFO  (HeadlessAnalyzer) Creating temporary project: /home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/ghidra/proj-f0ea9ca548083d6b/fs  
+2026-12-22 15:56:59 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-22 15:56:59 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-22 15:57:00 INFO  (DefaultProject) Creating project: /home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/ghidra/proj-f0ea9ca548083d6b/fs  
+2026-12-22 15:57:00 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-22 15:57:00 INFO  (HeadlessAnalyzer)      project: /home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/ghidra/proj-f0ea9ca548083d6b/fs  
+2026-12-22 15:57:00 INFO  (HeadlessAnalyzer) IMPORTING: file:///home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/extracted/07-squashfs/apps/recorder  
+2026-12-22 15:57:01 DEBUG (SleighLanguage) Took 307ms (0ms inside lock) to initialize language /usr/share/ghidra/Ghidra/Processors/ARM/data/languages/ARM8_le.slaspec -> /usr/share/ghidra/Ghidra/Processors/ARM/data/languages/ARM8_le.sla  
+2026-12-22 15:57:01 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-12-22 15:57:01 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-12-22 15:57:01 DEBUG (ElfHeader) Elf relocation table section .rel.plt linked to symbol table section .dynsym affecting .got  
+2026-12-22 15:57:01 INFO  (ProgramLoader) Using Loader: Executable and Linking Format (ELF)  
+2026-12-22 15:57:01 INFO  (ProgramLoader) Using Language/Compiler: ARM:LE:32:v8:default  
+2026-12-22 15:57:01 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni]  
+2026-12-22 15:57:01 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-12-22 15:57:01 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-12-22 15:57:01 DEBUG (ElfHeader) Elf relocation table section .rel.plt linked to symbol table section .dynsym affecting .got  
+2026-12-22 15:57:01 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_2.12 at 0001c9ac  
+2026-12-22 15:57:01 DEBUG (ElfProgramBuilder) Discarding 2-byte alignment/filler segment_2.16 at 0013faba  
+2026-12-22 15:57:03 INFO  (ProgramLoader) Additional info:
+Loading file:///home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/extracted/07-squashfs/apps/recorder?MD5=dfed22ed5656da8b1003e75a9b7440ac...
+ELF Relocation Failure: R_ARM_COPY (20, 0x14) at 001536e0 (Symbol = stdout) - Runtime copy not supported (4-bytes)
+ELF Relocation Failure: R_ARM_COPY (20, 0x14) at 001536e4 (Symbol = stderr) - Runtime copy not supported (4-bytes)
+ELF Relocation Failure: R_ARM_COPY (20, 0x14) at 001536e8 (Symbol = ctk_C2H) - Runtime copy not supported (256-bytes)
+ELF Relocation Failure: R_ARM_COPY (20, 0x14) at 001537e8 (Symbol = ctk_H2C) - Runtime copy not supported (16-bytes)
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .jcr to read-only
+Setting block .data.rel.ro to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'recorder' to imported libraries...
+  [libmbedtls.so.1] -> not found in project
+  [libmvd_cfgtools.so.1] -> not found in project
+  [libmvd_recorder.so.2] -> not found in project
+  [libmvos.so.1] -> not found in project
+  [libmvs_core.so.1] -> not found in project
+  [libmvs_eauth.so.4] -> not found in project
+  [libmvs_mdq.so.1] -> not found in project
+  [libmvs_mqtt.so.1] -> not found in project
+  [libmvs_ota.so.1] -> not found in project
+  [libmvs_pcc.so.1] -> not found in project
+  [libmvt_assisttools.so.1] -> not found in project
+  [libmvt_ctk.so.1] -> not found in project
+  [libmvt_fat.so.0] -> not found in project
+  [libmvt_log.so.1] -> not found in project
+  [libmvt_utilities.so.1] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libakaudiocodec.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libakaudiofilter.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libakmedia.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libak_mrd.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libak_mt_math.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libak_vibe.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libapp_ats.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libapp_its.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libapp_mem_ex.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libapp_osd_ex.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libapp_video.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libmpi_adec.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libmpi_aenc.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libmpi_demux.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libmpi_mux.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libmpi_osd.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libmpi_venc.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_ai.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_ao.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_common.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_dbg.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_isp_sdk.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_log.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_mem.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_osal.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_thread.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_timer.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_vi.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_vpss.so] -> not found in project
+  [../Editing_edition/../../platform/akv300l/plat_lib/libplat_vqe.so] -> not found in project
+  [libstdc++.so.6] -> not found in project
+  [libgcc_s.so.1] -> not found in project
+  [libc.so.0] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/recorder] - 571 unresolved symbols, no external libraries configured - skipping
+  
+2026-12-22 15:57:03 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-22 15:57:03 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/extracted/07-squashfs/apps/recorder  
+2026-12-22 15:57:03 INFO  (DWARFAnalyzer) Unable to find DWARF information, skipping DWARF analysis  
+2026-12-22 15:57:06 WARN  (DecompileCallback) Decompiling 0001eb90, pcode error at 00165208: Unable to disassemble EXTERNAL block location: 00165208  
+2026-12-22 15:57:07 WARN  (DecompileCallback) Decompiling 0001e864, pcode error at 00165208: Unable to disassemble EXTERNAL block location: 00165208  
+2026-12-22 15:57:07 WARN  (DecompileCallback) Decompiling 0001e8c4, pcode error at 00165208: Unable to disassemble EXTERNAL block location: 00165208  
+2026-12-22 15:57:07 WARN  (DecompileCallback) Decompiling 0001e730, pcode error at 00165208: Unable to disassemble EXTERNAL block location: 00165208  
+2026-12-22 15:57:07 WARN  (DecompileCallback) Decompiling 0001e790, pcode error at 00165208: Unable to disassemble EXTERNAL block location: 00165208  
+2026-12-22 15:57:07 WARN  (DecompileCallback) Decompiling 0001e7f0, pcode error at 00165208: Unable to disassemble EXTERNAL block location: 00165208  
+2026-12-22 15:57:07 WARN  (DecompileCallback) Decompiling 0001e984, pcode error at 00165208: Unable to disassemble EXTERNAL block location: 00165208  
+2026-12-22 15:57:07 WARN  (DecompileCallback) Decompiling 0001e924, pcode error at 00165208: Unable to disassemble EXTERNAL block location: 00165208  
+2026-12-22 15:57:18 WARN  (DecompileCallback) Decompiling 00044f7c, pcode error at 001654a0: Unable to disassemble EXTERNAL block location: 001654a0  
+2026-12-22 15:57:18 WARN  (DecompileCallback) Decompiling 00044394, pcode error at 001657e0: Unable to disassemble EXTERNAL block location: 001657e0  
+2026-12-22 15:57:18 WARN  (DecompileCallback) Decompiling 000442c8, pcode error at 001656a0: Unable to disassemble EXTERNAL block location: 001656a0  
+2026-12-22 15:57:33 WARN  (DecompileCallback) Decompiling 00086e48, pcode error at 00165724: Unable to disassemble EXTERNAL block location: 00165724  
+2026-12-22 15:57:33 WARN  (DecompileCallback) Decompiling 0008c2a4, pcode error at 00165540: Unable to disassemble EXTERNAL block location: 00165540  
+2026-12-22 15:57:33 WARN  (DecompileCallback) Decompiling 00044460, pcode error at 001653f4: Unable to disassemble EXTERNAL block location: 001653f4  
+2026-12-22 15:57:44 WARN  (DecompileCallback) Decompiling 0004e498, pcode error at 00165048: Unable to disassemble EXTERNAL block location: 00165048  
+2026-12-22 15:57:46 DEBUG (FidAnalyzer) No FID Libraries apply for language ARM:LE:32:v8  
+2026-12-22 15:57:46 INFO  (PackedDatabaseCache) Packed database cache: /home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/ghidra/cache/ghidra/packed-db-cache  
+2026-12-22 15:57:46 DEBUG (PackedDatabaseCache) Caching packed database: /usr/share/ghidra/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-12-22 15:57:46 DEBUG (PackedDatabase) Unpacking database /usr/share/ghidra/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt -> /home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/ghidra/cache/ghidra/packed-db-cache/pdbE1BFA3A2/db.1.gbf  
+2026-12-22 15:57:46 DEBUG (PackedDatabaseCache) Cache update completed: /usr/share/ghidra/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-12-22 15:57:46 DEBUG (SleighLanguage) Took 138ms (0ms inside lock) to initialize language /usr/share/ghidra/Ghidra/Processors/x86/data/languages/x86.slaspec -> /usr/share/ghidra/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-22 15:57:46 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-12-22 15:57:46 DEBUG (FidAnalyzer) No FID Libraries apply for language ARM:LE:32:v8  
+2026-12-22 15:57:47 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-12-22 15:57:48 WARN  (DecompileCallback) Decompiling 000909bc, pcode error at 00090af8: Unable to resolve constructor at 00090af8  
+2026-12-22 15:58:18 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ARM Constant Reference Analyzer           14.141 secs
+    ARM Symbol                                 0.005 secs
+    ASCII Strings                              0.471 secs
+    Apply Data Archives                        0.615 secs
+    Call Convention ID                         0.330 secs
+    Call-Fixup Installer                       0.152 secs
+    Create Address Tables                      0.243 secs
+    Create Address Tables - One Time           0.320 secs
+    Create Function                            1.370 secs
+    DWARF                                      0.003 secs
+    Data Reference                             1.677 secs
+    Decompiler Switch Analysis                19.008 secs
+    Demangler GNU                              0.179 secs
+    Disassemble                                2.630 secs
+    Disassemble Entry Points                   1.171 secs
+    Embedded Media                             0.034 secs
+    External Entry References                  0.005 secs
+    Function ID                                0.028 secs
+    Function Start Pre Search                  0.036 secs
+    Function Start Search                      0.420 secs
+    Function Start Search After Code           0.518 secs
+    Function Start Search After Data           0.584 secs
+    Function Start Search delayed - One Time   0.012 secs
+    GCC Exception Handlers                     0.015 secs
+    Non-Returning Functions - Discovered       0.228 secs
+    Non-Returning Functions - Known            0.009 secs
+    Reference                                  2.431 secs
+    Shared Return Calls                        0.220 secs
+    Source Language Support                    0.017 secs
+    Stack                                      6.200 secs
+    Subroutine References                      0.441 secs
+    Subroutine References - One Time           0.083 secs
+    Variadic Function Signature Override      21.046 secs
+-----------------------------------------------------
+     Total Time   74 secs
+-----------------------------------------------------
+  
+2026-12-22 15:58:18 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/extracted/07-squashfs/apps/recorder  
+2026-12-22 15:58:18 INFO  (HeadlessAnalyzer) REPORT: Execute script: FirmScopeTriage.java '/home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/ghidra/f0ea9ca548083d6b.json' '40'   
+2026-12-22 15:58:21 INFO  (HeadlessAnalyzer) SCRIPT: /home/elmahdi/Desktop/ex-project/firmscope/ghidra_scripts/FirmScopeTriage.java  
+2026-12-22 15:58:22 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 1/40 FUN_0008446c  
+2026-12-22 15:58:22 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 2/40 FUN_0008ca8c  
+2026-12-22 15:58:23 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 3/40 FUN_0008546c  
+2026-12-22 15:58:23 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 4/40 FUN_00073f80  
+2026-12-22 15:58:23 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 5/40 FUN_00083f78  
+2026-12-22 15:58:23 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 6/40 FUN_000841d4  
+2026-12-22 15:58:23 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 7/40 FUN_00081970  
+2026-12-22 15:58:23 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 8/40 FUN_00081c10  
+2026-12-22 15:58:23 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 9/40 FUN_00081e68  
+2026-12-22 15:58:24 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 10/40 FUN_00020088  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 11/40 FUN_000702a0  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 12/40 FUN_0007bf20  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 13/40 FUN_000b433c  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 14/40 FUN_00060ea0  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 15/40 FUN_00069db0  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 16/40 FUN_00069f34  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 17/40 FUN_0008111c  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 18/40 FUN_000bacf4  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 19/40 FUN_000d972c  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 20/40 FUN_000d9b58  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 21/40 FUN_000d9dcc  
+2026-12-22 15:58:25 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 22/40 FUN_000e1684  
+2026-12-22 15:58:26 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 23/40 FUN_000e3310  
+2026-12-22 15:58:26 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 24/40 FUN_000e4678  
+2026-12-22 15:58:26 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 25/40 FUN_000e8dcc  
+2026-12-22 15:58:26 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 26/40 FUN_0001f140  
+2026-12-22 15:58:26 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 27/40 FUN_00020b04  
+2026-12-22 15:58:26 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 28/40 FUN_00020d78  
+2026-12-22 15:58:26 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 29/40 FUN_000211e0  
+2026-12-22 15:58:26 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 30/40 FUN_00023f90  
+2026-12-22 15:58:27 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 31/40 FUN_000269e0  
+2026-12-22 15:58:27 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 32/40 FUN_000273c0  
+2026-12-22 15:58:27 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 33/40 FUN_0002c198  
+2026-12-22 15:58:27 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 34/40 FUN_0002c618  
+2026-12-22 15:58:27 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 35/40 FUN_0002cb10  
+2026-12-22 15:58:28 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 36/40 FUN_0002cea4  
+2026-12-22 15:58:28 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 37/40 FUN_0002d704  
+2026-12-22 15:58:28 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 38/40 FUN_000317ac  
+2026-12-22 15:58:28 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 39/40 FUN_00031fc0  
+2026-12-22 15:58:30 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE 40/40 FUN_000341c4  
+2026-12-22 15:58:30 INFO  (GhidraScript) FirmScopeTriage.java> FIRMSCOPE finished  
+2026-12-22 15:58:30 INFO  (HeadlessAnalyzer) ANALYZING changes made by post scripts: file:///home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/extracted/07-squashfs/apps/recorder  
+2026-12-22 15:58:30 INFO  (HeadlessAnalyzer) REPORT: Post-analysis succeeded for file: file:///home/elmahdi/Desktop/ex-project/firmscope/data/scans/18fefb4efa61/extracted/07-squashfs/apps/recorder  
+2026-12-22 15:58:30 INFO  (LocalFileSystem) /recorder: file created (elmahdi)  
+2026-12-22 15:58:30 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /recorder (fs:/recorder)  
+2026-12-22 15:58:30 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  

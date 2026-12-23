@@ -1,0 +1,889 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "FirmScope",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "bin.dangerous",
+              "name": "NetworkProgramUsesUnsafeCFunctions",
+              "shortDescription": {
+                "text": "Network program uses unsafe C functions"
+              },
+              "fullDescription": {
+                "text": "strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection."
+              },
+              "help": {
+                "text": "Replace them with bounded functions and use execve with an argument list instead of system."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-676"
+                ]
+              }
+            },
+            {
+              "id": "bin.no_hardening",
+              "name": "NetworkProgramWithoutExploitProtections",
+              "shortDescription": {
+                "text": "Network program without exploit protections"
+              },
+              "fullDescription": {
+                "text": "Without NX, stack canaries, PIE and RELRO, a memory bug is much easier to turn into code execution."
+              },
+              "help": {
+                "text": "Build with -fstack-protector-strong -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-1395"
+                ]
+              }
+            },
+            {
+              "id": "cred.config_password",
+              "name": "DefaultPasswordStoredInAConfigurationFile",
+              "shortDescription": {
+                "text": "Default password stored in a configuration file"
+              },
+              "fullDescription": {
+                "text": "A default password that is the same on every device is the most common way IoT devices are taken over."
+              },
+              "help": {
+                "text": "Generate a unique default per device, or force the user to choose a password during setup."
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "CWE-1392"
+                ]
+              }
+            },
+            {
+              "id": "cred.config_secret",
+              "name": "SharedSecretOrKeyInAConfigurationFile",
+              "shortDescription": {
+                "text": "Shared secret or key in a configuration file"
+              },
+              "fullDescription": {
+                "text": "Default Wi-Fi keys and shared secrets are public knowledge once the firmware is unpacked."
+              },
+              "help": {
+                "text": "Leave the secret empty and make the feature unusable until the owner sets one."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-312"
+                ]
+              }
+            },
+            {
+              "id": "cred.cracked_hash",
+              "name": "HardCodedPasswordRecoveredFromItsHash",
+              "shortDescription": {
+                "text": "Hard-coded password recovered from its hash"
+              },
+              "fullDescription": {
+                "text": "The hash is identical on every device with this firmware, and the password is in a short public word list."
+              },
+              "help": {
+                "text": "Remove the static account. Set a unique password per device, stored as a salted yescrypt or bcrypt hash."
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            },
+            {
+              "id": "cve.component",
+              "name": "ComponentWithKnownVulnerabilities",
+              "shortDescription": {
+                "text": "Component with known vulnerabilities"
+              },
+              "fullDescription": {
+                "text": "Public vulnerabilities, often with public exploits, exist for this version."
+              },
+              "help": {
+                "text": "Update to a maintained version, and track components with an SBOM."
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "CWE-1395"
+                ]
+              }
+            },
+            {
+              "id": "cve.device",
+              "name": "PublishedVulnerabilitiesForThisDeviceModel",
+              "shortDescription": {
+                "text": "Published vulnerabilities for this device model"
+              },
+              "fullDescription": {
+                "text": "Public advisories exist for this model. Check which versions each one affects."
+              },
+              "help": {
+                "text": "Install the newest vendor firmware, or replace the device if it is no longer supported."
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "CWE-1395"
+                ]
+              }
+            },
+            {
+              "id": "cve.eol",
+              "name": "OutdatedComponents",
+              "shortDescription": {
+                "text": "Outdated components"
+              },
+              "fullDescription": {
+                "text": "These versions are older than the oldest release that a new product should ship, so fixes are missing."
+              },
+              "help": {
+                "text": "Move to a supported release and plan regular updates."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-1104"
+                ]
+              }
+            },
+            {
+              "id": "exp.url",
+              "name": "HardCodedRemoteAddress",
+              "shortDescription": {
+                "text": "Hard-coded remote address"
+              },
+              "fullDescription": {
+                "text": "Useful to learn which servers the device contacts."
+              },
+              "help": {
+                "text": "Document every remote endpoint and use HTTPS for all of them."
+              },
+              "properties": {
+                "security-severity": "0.0",
+                "tags": [
+                  "security",
+                  "CWE-200"
+                ]
+              }
+            },
+            {
+              "id": "fs.dev_leftover",
+              "name": "DevelopmentFilesLeftInTheImage",
+              "shortDescription": {
+                "text": "Development files left in the image"
+              },
+              "fullDescription": {
+                "text": "Backups, debug tools and source control data give attackers information and tools."
+              },
+              "help": {
+                "text": "Strip development files in the release build."
+              },
+              "properties": {
+                "security-severity": "2.5",
+                "tags": [
+                  "security",
+                  "CWE-489"
+                ]
+              }
+            },
+            {
+              "id": "fs.world_writable",
+              "name": "WorldWritableSystemFiles",
+              "shortDescription": {
+                "text": "World-writable system files"
+              },
+              "fullDescription": {
+                "text": "Any process can change these files, which helps an attacker to stay on the device."
+              },
+              "help": {
+                "text": "Remove write permission for others and mount the root file system read-only."
+              },
+              "properties": {
+                "security-severity": "2.5",
+                "tags": [
+                  "security",
+                  "CWE-732"
+                ]
+              }
+            },
+            {
+              "id": "ghidra.sink",
+              "name": "DecompiledCodePassesVariableDataToADangerousFunction",
+              "shortDescription": {
+                "text": "Decompiled code passes variable data to a dangerous function"
+              },
+              "fullDescription": {
+                "text": "Ghidra shows a call whose argument is not a constant. Whether an attacker controls it needs a manual check."
+              },
+              "help": {
+                "text": "Trace the argument back to its source, then validate or bound it."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-78"
+                ]
+              }
+            },
+            {
+              "id": "svc.insecure_boot",
+              "name": "InsecureServiceStartedAtBoot",
+              "shortDescription": {
+                "text": "Insecure service started at boot"
+              },
+              "fullDescription": {
+                "text": "The service has no encryption or authentication and is reachable from the network."
+              },
+              "help": {
+                "text": "Disable it by default, or replace it with an encrypted alternative."
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "CWE-319"
+                ]
+              }
+            },
+            {
+              "id": "svc.plain_http",
+              "name": "AdminWebServerWithoutTls",
+              "shortDescription": {
+                "text": "Admin web server without TLS"
+              },
+              "fullDescription": {
+                "text": "Admin passwords and session cookies cross the network in clear text."
+              },
+              "help": {
+                "text": "Serve the admin interface over HTTPS with a per-device certificate."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-319"
+                ]
+              }
+            },
+            {
+              "id": "svc.serial_shell",
+              "name": "SerialConsoleOpensAShellWithoutLogin",
+              "shortDescription": {
+                "text": "Serial console opens a shell without login"
+              },
+              "fullDescription": {
+                "text": "Anyone with physical access to the UART pins gets a root shell."
+              },
+              "help": {
+                "text": "Remove the console entry from inittab in production builds, or require a login."
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "CWE-306"
+                ]
+              }
+            },
+            {
+              "id": "yara.match",
+              "name": "SuspiciousPattern",
+              "shortDescription": {
+                "text": "Suspicious pattern"
+              },
+              "fullDescription": {
+                "text": "The file matches a pattern seen in backdoors, malware or debug builds."
+              },
+              "help": {
+                "text": "Review the file by hand."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-506"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "cred.cracked_hash",
+          "level": "error",
+          "message": {
+            "text": "Password of 'admin' is '1234'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/etc/passwd.bak"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "Portable UPnP SDK 1.3.1: 18 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/wscd"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "svc.serial_shell",
+          "level": "error",
+          "message": {
+            "text": "Serial console opens a shell without login"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/etc/inittab"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.eol",
+          "level": "error",
+          "message": {
+            "text": "7 of 7 components are outdated"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/bin/busybox"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "U-Boot 1.1.3: 37 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "_raw_image_"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "Linux kernel 2.6.36: 3980 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "01-kernel/kernel.bin"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "BusyBox 1.19.2: 23 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/bin/busybox"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "Portable UPnP SDK 1.6.19: 10 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/lib/libupnp.so"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "Dropbear SSH 2012.55: 15 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/dropbearmulti"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "PPP daemon 2.4.5: 5 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/sbin/pppd"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ghidra.sink",
+          "level": "error",
+          "message": {
+            "text": "cos: shell commands built from variable data in 3 functions"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/cos"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bin.no_hardening",
+          "level": "warning",
+          "message": {
+            "text": "36 of 36 network programs lack exploit protections"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/cos"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "fs.world_writable",
+          "level": "warning",
+          "message": {
+            "text": "1 world-writable files"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/sbin/bpalogin"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bin.dangerous",
+          "level": "warning",
+          "message": {
+            "text": "ated_tp: unsafe C functions on network data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/ated_tp"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bin.dangerous",
+          "level": "warning",
+          "message": {
+            "text": "cos: unsafe C functions on network data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/cos"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bin.dangerous",
+          "level": "warning",
+          "message": {
+            "text": "httpd: unsafe C functions on network data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/httpd"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bin.dangerous",
+          "level": "warning",
+          "message": {
+            "text": "tddp: unsafe C functions on network data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/tddp"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bin.dangerous",
+          "level": "warning",
+          "message": {
+            "text": "upnpd: unsafe C functions on network data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/upnpd"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cred.config_password",
+          "level": "warning",
+          "message": {
+            "text": "Stored password '91258045'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04-config/device-config.xml"
+                },
+                "region": {
+                  "startLine": 213
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ghidra.sink",
+          "level": "warning",
+          "message": {
+            "text": "cos: variable data copied into stack buffers in 10 functions"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/cos"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "svc.insecure_boot",
+          "level": "warning",
+          "message": {
+            "text": "UPnP service can be started by the program cos"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/cos"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "svc.plain_http",
+          "level": "warning",
+          "message": {
+            "text": "Web server httpd has no TLS support"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/httpd"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cred.config_password",
+          "level": "warning",
+          "message": {
+            "text": "Stored password 'admin'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/web/help/RestoreDefaultCfgHelpRpm.htm"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cred.config_secret",
+          "level": "warning",
+          "message": {
+            "text": "Default Wi-Fi key or shared secret '12345678'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/web/main/qsWl.htm"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.device",
+          "level": "warning",
+          "message": {
+            "text": "18 published vulnerabilities for TL-WR840N"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "image"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cred.config_secret",
+          "level": "note",
+          "message": {
+            "text": "Default Wi-Fi key or shared secret '@@123456789'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "04-config/device-config.xml"
+                },
+                "region": {
+                  "startLine": 204
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "exp.url",
+          "level": "note",
+          "message": {
+            "text": "48 remote addresses without encryption"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/web/help/ManageControlHelpRpm.htm"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "fs.dev_leftover",
+          "level": "note",
+          "message": {
+            "text": "1 development or backup files"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/etc/passwd.bak"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "yara.match",
+          "level": "note",
+          "message": {
+            "text": "Uses DES encryption (weak)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/usr/bin/tddp"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3505 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:9b8fb770-af19-4417-8e01-cea93e918957",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-22T20:58:31Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "FirmScope",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "firmware",
+      "name": "Anyka IP camera",
+      "version": "unknown",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d771c966bf6a6d9374f0e87162657cdfd43645ac43e5618333062ba24839c8c"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "comp-0",
+      "name": "BusyBox",
+      "version": "1.30.1",
+      "cpe": "cpe:2.3:a:busybox:busybox:1.30.1:*:*:*:*:*:*:*",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "03-squashfs/bin/busybox"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "comp-1",
+      "name": "hostapd",
+      "version": "2.10",
+      "cpe": "cpe:2.3:a:w1.fi:hostapd:2.10:*:*:*:*:*:*:*",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "06-squashfs/sbin/hostapd"
+          }
+        ]
+      }
+    },
+    {
+      "type": "operating-system",
+      "bom-ref": "comp-2",
+      "name": "Linux kernel",
+      "version": "4.4.282",
+      "cpe": "cpe:2.3:o:linux:linux_kernel:4.4.282:*:*:*:*:*:*:*",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "02-kernel/kernel.bin"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "comp-3",
+      "name": "U-Boot",
+      "version": "2019.10",
+      "cpe": "cpe:2.3:a:denx:u-boot:2019.10:*:*:*:*:*:*:*",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "(raw image)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "comp-4",
+      "name": "uClibc-ng",
+      "version": "1.0.28",
+      "cpe": "cpe:2.3:a:uclibc-ng_project:uclibc-ng:1.0.28:*:*:*:*:*:*:*",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "03-squashfs/lib/ld-uClibc-1.0.28.so"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2022-48174",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-48174"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-28391",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-28391"
+      },
+      "ratings": [
+        {
+          "score": 8.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2018-1000500",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-1000500"
+      },
+      "ratings": [
+        {
+          "score": 8.1,
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-39810",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-39810"
+      },
+      "ratings": [
+        {
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-42378",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42378"
+      },
+      "ratings": [
+        {
+          "score": 7.2,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-42379",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42379"
+      },
+      "ratings": [
+        {
+          "score": 7.2,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-42380",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42380"
+      },
+      "ratings": [
+        {
+          "score": 7.2,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-42381",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42381"
+      },
+      "ratings": [
+        {
+          "score": 7.2,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-42382",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42382"
+      },
+      "ratings": [
+        {
+          "score": 7.2,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-42384",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42384"
+      },
+      "ratings": [
+        {
+          "score": 7.2,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-42385",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42385"
+      },
+      "ratings": [
+        {
+          "score": 7.2,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-42386",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42386"
+      },
+      "ratings": [
+        {
+          "score": 7.2,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-60876",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-60876"
+      },
+      "ratings": [
+        {
+          "score": 6.5,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-42376",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42376"
+      },
+      "ratings": [
+        {
+          "score": 5.5,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-42374",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42374"
+      },
+      "ratings": [
+        {
+          "score": 5.3,
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-46394",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-46394"
+      },
+      "ratings": [
+        {
+          "score": 3.2,
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:N/I:L/A:N"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-0"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-37660",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-37660"
+      },
+      "ratings": [
+        {
+          "score": 6.5,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-58374",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58374"
+      },
+      "ratings": [
+        {
+          "score": 6.5,
+          "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-24912",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-24912"
+      },
+      "ratings": [
+        {
+          "score": 3.7,
+          "vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-0492",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0492"
+      },
+      "ratings": [
+        {
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-1086",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086"
+      },
+      "ratings": [
+        {
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-53104",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53104"
+      },
+      "ratings": [
+        {
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-53197",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53197"
+      },
+      "ratings": [
+        {
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-38352",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-38352"
+      },
+      "ratings": [
+        {
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-39964",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-39964"
+      },
+      "ratings": [
+        {
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-46300",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-46300"
+      },
+      "ratings": [
+        {
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-53150",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53150"
+      },
+      "ratings": [
+        {
+          "score": 7.1,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-0920",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-0920"
+      },
+      "ratings": [
+        {
+          "score": 6.4,
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-50302",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-50302"
+      },
+      "ratings": [
+        {
+          "score": 5.5,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-2586",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-2586"
+      },
+      "ratings": [
+        {
+          "score": 5.3,
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-98432",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98432"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-26594",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-26594"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-22021",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-22021"
+      },
+      "ratings": [
+        {
+          "score": 10.0,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2017-18174",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-18174"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2019-18814",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-18814"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-3773",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3773"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-52515",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-52515"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-47103",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-47103"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-26811",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-26811"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-27388",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-27388"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-35864",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-35864"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-35865",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-35865"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-35870",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-35870"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-47328",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-47328"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-47378",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-47378"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-52732",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-52732"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-52741",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-52741"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-47506",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-47506"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-47544",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-47544"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-47548",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-47548"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-52881",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-52881"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-36886",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-36886"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-36911",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-36911"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-38570",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38570"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-47587",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-47587"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-36288",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-36288"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-48788",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-48788"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-48789",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-48789"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-48790",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-48790"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-48851",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-48851"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-42232",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-42232"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-43883",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-43883"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-44970",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-44970"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-44998",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-44998"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-46695",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-46695"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-46717",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-46717"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-50033",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-50033"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-50047",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-50047"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-50086",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-50086"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-50106",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-50106"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-50154",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-50154"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-50283",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-50283"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-50286",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-50286"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-53066",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53066"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-53094",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53094"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-53095",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53095"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-53177",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53177"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-53179",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53179"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-56779",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-56779"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-57843",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-57843"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-49280",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-49280"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-49407",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-49407"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-21796",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-21796"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-49770",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-49770"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-37879",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-37879"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-38075",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-38075"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-38430",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-38430"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-38724",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-38724"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-50350",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-50350"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-50373",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-50373"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-50401",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-50401"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-50410",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-50410"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-53517",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-53517"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31402",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31402"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31405",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31405"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31414",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31414"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31607",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31607"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31608",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31608"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31609",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31609"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31637",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31637"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31649",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31649"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31657",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31657"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31659",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31659"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-43011",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43011"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-43037",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43037"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-43038",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43038"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-43125",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43125"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-43198",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43198"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-43493",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43493"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-45988",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-45988"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-52914",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52914"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-52955",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52955"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-52982",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52982"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-52986",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52986"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53002",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53002"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53006",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53006"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53045",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53045"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53086",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53086"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53176",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53176"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53221",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53221"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53228",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53228"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53246",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53246"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53309",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53309"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53355",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53355"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53399",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53399"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-63825",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63825"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-63887",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63887"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-63888",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63888"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-63922",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63922"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-63924",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63924"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-64007",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64007"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-64089",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64089"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-64091",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64091"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-64113",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64113"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-64125",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64125"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-64564",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64564"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-68144",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-68144"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-68154",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-68154"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-68156",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-68156"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-68158",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-68158"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-68160",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-68160"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-47678",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47678"
+      },
+      "ratings": [
+        {
+          "score": 9.4,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-57802",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-57802"
+      },
+      "ratings": [
+        {
+          "score": 9.4,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31448",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31448"
+      },
+      "ratings": [
+        {
+          "score": 9.4,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-31685",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31685"
+      },
+      "ratings": [
+        {
+          "score": 9.4,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-43383",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43383"
+      },
+      "ratings": [
+        {
+          "score": 9.4,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53131",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53131"
+      },
+      "ratings": [
+        {
+          "score": 9.4,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-35939",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-35939"
+      },
+      "ratings": [
+        {
+          "score": 9.3,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-36909",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-36909"
+      },
+      "ratings": [
+        {
+          "score": 9.3,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-47348",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-47348"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-52832",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-52832"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-47478",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-47478"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-48828",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-48828"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-48829",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-48829"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-42284",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-42284"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-47659",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47659"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-47685",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47685"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-53146",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53146"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-49058",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-49058"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-71093",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-71093"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-71116",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-71116"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-71183",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-71183"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-23455",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23455"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-43071",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43071"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-43407",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43407"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-46119",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-46119"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-46266",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-46266"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53043",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53043"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53186",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53186"
+      },
+      "ratings": [
+        {
+          "score": 9.1,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2020-8432",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-8432"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-30767",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-30767"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-34835",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-34835"
+      },
+      "ratings": [
+        {
+          "score": 9.8,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-46728",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-46728"
+      },
+      "ratings": [
+        {
+          "score": 8.2,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-29009",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-29009"
+      },
+      "ratings": [
+        {
+          "score": 8.2,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-42040",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-42040"
+      },
+      "ratings": [
+        {
+          "score": 8.1,
+          "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-27097",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-27097"
+      },
+      "ratings": [
+        {
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-27138",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-27138"
+      },
+      "ratings": [
+        {
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-2347",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-2347"
+      },
+      "ratings": [
+        {
+          "score": 7.7,
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-29008",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-29008"
+      },
+      "ratings": [
+        {
+          "score": 7.5,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-57254",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-57254"
+      },
+      "ratings": [
+        {
+          "score": 7.1,
+          "vector": "CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-57255",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-57255"
+      },
+      "ratings": [
+        {
+          "score": 7.1,
+          "vector": "CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-57256",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-57256"
+      },
+      "ratings": [
+        {
+          "score": 7.1,
+          "vector": "CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-57258",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-57258"
+      },
+      "ratings": [
+        {
+          "score": 7.1,
+          "vector": "CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-57259",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-57259"
+      },
+      "ratings": [
+        {
+          "score": 7.1,
+          "vector": "CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-29007",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-29007"
+      },
+      "ratings": [
+        {
+          "score": 5.3,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-57257",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-57257"
+      },
+      "ratings": [
+        {
+          "score": 2.0,
+          "vector": "CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-30295",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-30295"
+      },
+      "ratings": [
+        {
+          "score": 6.5,
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-4"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-43523",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-43523"
+      },
+      "ratings": [
+        {
+          "score": 9.6,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-4"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-27419",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-27419"
+      },
+      "ratings": [
+        {
+          "score": 7.3,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "comp-4"
+        }
+      ]
+    }
+  ]
+}

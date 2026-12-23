@@ -1,0 +1,754 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "FirmScope",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "bin.dangerous",
+              "name": "NetworkProgramUsesUnsafeCFunctions",
+              "shortDescription": {
+                "text": "Network program uses unsafe C functions"
+              },
+              "fullDescription": {
+                "text": "strcpy, sprintf and system on network input are the usual source of buffer overflows and command injection."
+              },
+              "help": {
+                "text": "Replace them with bounded functions and use execve with an argument list instead of system."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-676"
+                ]
+              }
+            },
+            {
+              "id": "bin.no_hardening",
+              "name": "NetworkProgramWithoutExploitProtections",
+              "shortDescription": {
+                "text": "Network program without exploit protections"
+              },
+              "fullDescription": {
+                "text": "Without NX, stack canaries, PIE and RELRO, a memory bug is much easier to turn into code execution."
+              },
+              "help": {
+                "text": "Build with -fstack-protector-strong -fPIE -pie -Wl,-z,relro,-z,now,-z,noexecstack."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-1395"
+                ]
+              }
+            },
+            {
+              "id": "cred.config_password",
+              "name": "DefaultPasswordStoredInAConfigurationFile",
+              "shortDescription": {
+                "text": "Default password stored in a configuration file"
+              },
+              "fullDescription": {
+                "text": "A default password that is the same on every device is the most common way IoT devices are taken over."
+              },
+              "help": {
+                "text": "Generate a unique default per device, or force the user to choose a password during setup."
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "CWE-1392"
+                ]
+              }
+            },
+            {
+              "id": "cred.config_secret",
+              "name": "SharedSecretOrKeyInAConfigurationFile",
+              "shortDescription": {
+                "text": "Shared secret or key in a configuration file"
+              },
+              "fullDescription": {
+                "text": "Default Wi-Fi keys and shared secrets are public knowledge once the firmware is unpacked."
+              },
+              "help": {
+                "text": "Leave the secret empty and make the feature unusable until the owner sets one."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-312"
+                ]
+              }
+            },
+            {
+              "id": "cred.hash",
+              "name": "HardCodedPasswordHash",
+              "shortDescription": {
+                "text": "Hard-coded password hash"
+              },
+              "fullDescription": {
+                "text": "Every device shares this hash, so cracking it once gives access to all of them."
+              },
+              "help": {
+                "text": "Do not ship account hashes in the image. Provision a unique password per device."
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            },
+            {
+              "id": "cve.component",
+              "name": "ComponentWithKnownVulnerabilities",
+              "shortDescription": {
+                "text": "Component with known vulnerabilities"
+              },
+              "fullDescription": {
+                "text": "Public vulnerabilities, often with public exploits, exist for this version."
+              },
+              "help": {
+                "text": "Update to a maintained version, and track components with an SBOM."
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "CWE-1395"
+                ]
+              }
+            },
+            {
+              "id": "cve.eol",
+              "name": "OutdatedComponents",
+              "shortDescription": {
+                "text": "Outdated components"
+              },
+              "fullDescription": {
+                "text": "These versions are older than the oldest release that a new product should ship, so fixes are missing."
+              },
+              "help": {
+                "text": "Move to a supported release and plan regular updates."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-1104"
+                ]
+              }
+            },
+            {
+              "id": "exp.build_path",
+              "name": "BuildMachineDetailsExposed",
+              "shortDescription": {
+                "text": "Build machine details exposed"
+              },
+              "fullDescription": {
+                "text": "User names, host names and paths of the build machine are visible in the binaries."
+              },
+              "help": {
+                "text": "Use reproducible builds with path remapping (-ffile-prefix-map)."
+              },
+              "properties": {
+                "security-severity": "0.0",
+                "tags": [
+                  "security",
+                  "CWE-200"
+                ]
+              }
+            },
+            {
+              "id": "exp.url",
+              "name": "HardCodedRemoteAddress",
+              "shortDescription": {
+                "text": "Hard-coded remote address"
+              },
+              "fullDescription": {
+                "text": "Useful to learn which servers the device contacts."
+              },
+              "help": {
+                "text": "Document every remote endpoint and use HTTPS for all of them."
+              },
+              "properties": {
+                "security-severity": "0.0",
+                "tags": [
+                  "security",
+                  "CWE-200"
+                ]
+              }
+            },
+            {
+              "id": "ghidra.sink",
+              "name": "DecompiledCodePassesVariableDataToADangerousFunction",
+              "shortDescription": {
+                "text": "Decompiled code passes variable data to a dangerous function"
+              },
+              "fullDescription": {
+                "text": "Ghidra shows a call whose argument is not a constant. Whether an attacker controls it needs a manual check."
+              },
+              "help": {
+                "text": "Trace the argument back to its source, then validate or bound it."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-78"
+                ]
+              }
+            },
+            {
+              "id": "key.private",
+              "name": "PrivateKeyShippedInTheFirmware",
+              "shortDescription": {
+                "text": "Private key shipped in the firmware"
+              },
+              "fullDescription": {
+                "text": "All devices share the key. An attacker can impersonate a device or decrypt recorded traffic."
+              },
+              "help": {
+                "text": "Generate keys on the device at first boot. Revoke certificates that used this key."
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "CWE-321"
+                ]
+              }
+            },
+            {
+              "id": "svc.present",
+              "name": "InsecureServiceProgramPresent",
+              "shortDescription": {
+                "text": "Insecure service program present"
+              },
+              "fullDescription": {
+                "text": "The program is in the image. No start command was found, but another component may launch it."
+              },
+              "help": {
+                "text": "Remove programs that the product does not need."
+              },
+              "properties": {
+                "security-severity": "2.5",
+                "tags": [
+                  "security",
+                  "CWE-1188"
+                ]
+              }
+            },
+            {
+              "id": "svc.telnet",
+              "name": "TelnetServerStartedAtBoot",
+              "shortDescription": {
+                "text": "Telnet server started at boot"
+              },
+              "fullDescription": {
+                "text": "Telnet sends passwords in clear text and is the main target of IoT botnets such as Mirai."
+              },
+              "help": {
+                "text": "Remove telnetd from the image. Use SSH with keys, disabled by default."
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "CWE-319"
+                ]
+              }
+            },
+            {
+              "id": "yara.match",
+              "name": "SuspiciousPattern",
+              "shortDescription": {
+                "text": "Suspicious pattern"
+              },
+              "fullDescription": {
+                "text": "The file matches a pattern seen in backdoors, malware or debug builds."
+              },
+              "help": {
+                "text": "Review the file by hand."
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "CWE-506"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "cred.hash",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded MD5-crypt hash for 'root'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/etc/shadow"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cred.config_password",
+          "level": "error",
+          "message": {
+            "text": "Stored password 'admin'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/etc/bak/reset/user.ini"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.eol",
+          "level": "error",
+          "message": {
+            "text": "4 of 5 components are outdated"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/bin/busybox"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "U-Boot 2019.10: 17 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "_raw_image_"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "Linux kernel 4.4.282: 4565 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "02-kernel/kernel.bin"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "BusyBox 1.30.1: 16 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/bin/busybox"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "error",
+          "message": {
+            "text": "uClibc-ng 1.0.28: 3 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/lib/ld-uClibc-1.0.28.so"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "svc.telnet",
+          "level": "error",
+          "message": {
+            "text": "Telnet server can be started by the program recorder"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07-squashfs/apps/recorder"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bin.no_hardening",
+          "level": "warning",
+          "message": {
+            "text": "11 of 11 network programs lack exploit protections"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07-squashfs/apps/recorder"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cred.config_secret",
+          "level": "warning",
+          "message": {
+            "text": "Default Wi-Fi key or shared secret '12345678'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/etc/bak/reset/hostapd.conf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bin.dangerous",
+          "level": "warning",
+          "message": {
+            "text": "mv_watchdog: unsafe C functions on network data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07-squashfs/apps/mv_watchdog"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bin.dangerous",
+          "level": "warning",
+          "message": {
+            "text": "recorder: unsafe C functions on network data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07-squashfs/apps/recorder"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "bin.dangerous",
+          "level": "warning",
+          "message": {
+            "text": "system_call_server: unsafe C functions on network data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07-squashfs/apps/system_call_server"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cred.config_password",
+          "level": "warning",
+          "message": {
+            "text": "Stored password '8888'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "05-jffs2/DDNSClient.ini"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cred.config_password",
+          "level": "warning",
+          "message": {
+            "text": "Stored password 'NDExY2YwYzZlNDc0MWNmMA=='"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "05-jffs2/mvconf/user_info.ini"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cve.component",
+          "level": "warning",
+          "message": {
+            "text": "hostapd 2.10: 3 known vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "06-squashfs/sbin/hostapd"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ghidra.sink",
+          "level": "warning",
+          "message": {
+            "text": "recorder: variable data copied into stack buffers in 4 functions"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07-squashfs/apps/recorder"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "yara.match",
+          "level": "warning",
+          "message": {
+            "text": "Program contains a command that starts a telnet server"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07-squashfs/apps/recorder"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "svc.present",
+          "level": "note",
+          "message": {
+            "text": "FTP server present (ftpd)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/bin/ftpd"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "svc.present",
+          "level": "note",
+          "message": {
+            "text": "Generic TCP server present (tcpsvd)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/bin/tcpsvd"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "svc.present",
+          "level": "note",
+          "message": {
+            "text": "TFTP server present (tftpd)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "03-squashfs/bin/tftpd"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "exp.url",
+          "level": "note",
+          "message": {
+            "text": "48 remote addresses without encryption"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07-squashfs/apps/recorder"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "key.private",
+          "level": "note",
+          "message": {
+            "text": "15 private keys in libmbedtls.so.1.0.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "07-squashfs/lib/libmbedtls.so.1.0.0"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "exp.build_path",
+          "level": "note",
+          "message": {
+            "text": "563 build machine paths in binaries"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "image"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
